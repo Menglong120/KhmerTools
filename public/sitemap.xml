@@ -97,6 +97,42 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://khmer-tool.sbs/guides/khqr-and-bakong-payment-qr-specification-guide</loc>
+    <lastmod>2026-11-21T00:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://khmer-tool.sbs/guides/web-accessibility-wcag-contrast-color-guide</loc>
+    <lastmod>2026-11-21T00:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://khmer-tool.sbs/guides/salary-tax-and-withholding-tax-calculation-cambodia</loc>
+    <lastmod>2026-11-21T00:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://khmer-tool.sbs/guides/data-encoding-standards-base64-url-hex-guide</loc>
+    <lastmod>2026-11-21T00:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://khmer-tool.sbs/guides/khmer-unicode-typography-and-rendering-engine-guide</loc>
+    <lastmod>2026-11-21T00:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://khmer-tool.sbs/guides/cryptographic-hashing-and-uuid-v4-generation-guide</loc>
+    <lastmod>2026-11-21T00:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://khmer-tool.sbs/tools/khmer-number-converter</loc>
     <lastmod>2026-11-12T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>

@@ -1,12 +1,14 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
 import { TOOLS, CATEGORIES, ToolCategory } from '@/lib/tools-registry';
 import { GUIDES } from '@/lib/guides-data';
 import { SITE_URL } from '@/lib/site-config';
+import { ToolCard } from '@/components/common/ToolCard';
 import { ToolIcon } from '@/components/common/ToolIcon';
+import { FAQSection } from '@/components/common/FAQSection';
 import { AdSlot } from '@/components/layout/AdSlot';
 import {
   Search,
@@ -17,10 +19,60 @@ import {
   BookOpen,
   ArrowRight,
   Wrench,
+  Layers,
 } from 'lucide-react';
 
 export function HomePageClient() {
   const { locale, setIsSearchOpen, t } = useApp();
+  const [selectedFilter, setSelectedFilter] = useState<'all' | ToolCategory>('all');
+
+  const filteredTools =
+    selectedFilter === 'all'
+      ? TOOLS
+      : TOOLS.filter((tool) => tool.category === selectedFilter);
+
+  const homeFaqs = [
+    {
+      question: {
+        en: 'What is KhmerTools and what utilities are available?',
+        km: 'តើ KhmerTools គឺជាអ្វី ហើយមានឧបករណ៍អ្វីខ្លះដែលអាចប្រើបាន?',
+      },
+      answer: {
+        en: 'KhmerTools (khmer-tool.sbs) is an all-in-one suite of free, fast, and 100% private online web utilities designed for Cambodian citizens, businesses, and developers worldwide. Our platform features specialized Khmer language utilities (Khmer Number Converter, Buddhist Era Date Converter, Khmer Text Utilities, Khmer Font Tester), financial calculators (Loan Repayment Calculator, Percentage Calculator, Age Calculator), and essential developer utilities (QR Code Generator with SVG/JPG vector export, Color Converter with WCAG contrast checker, JSON Formatter, UUID Generator, Base64 Encoder, URL Encoder, Hash Generator, and Markdown Previewer).',
+        km: 'KhmerTools (khmer-tool.sbs) គឺជាគេហទំព័រប្រមូលផ្តុំឧបករណ៍អនឡាញឥតគិតថ្លៃ និងមានសុវត្ថិភាពឯកជនភាព ១០០% សម្រាប់ប្រជាជនកម្ពុជា អាជីវកម្ម និងអ្នកសរសេរកូដ។ យើងមានឧបករណ៍ភាសាខ្មែរ (បម្លែងលេខខ្មែរ, ពុទ្ធសករាជ, រាប់ពាក្យខ្មែរ), ឧបករណ៍គណនានិងហិរញ្ញវត្ថុ (គណនាការប្រាក់កម្ចី, គណនាភាគរយ, គណនាអាយុ) និងឧបករណ៍បច្ចេកវិទ្យា (បង្កើត QR Code, បម្លែងកូដពណ៌, JSON Formatter, UUID, Base64, URL Encoder)។',
+      },
+    },
+    {
+      question: {
+        en: 'Are calculations and inputs private on KhmerTools?',
+        km: 'តើការគណនា និងទិន្នន័យដែលបញ្ចូលក្នុង KhmerTools មានសុវត្ថិភាពឯកជនភាពដែរឬទេ?',
+      },
+      answer: {
+        en: 'Yes, absolutely 100%. All computations, conversions, data formatting, and QR/image generations run purely inside your web browser using client-side JavaScript and the Web Crypto API. No numbers, financial inputs, JSON payloads, or text strings are ever stored, logged, or uploaded to our servers.',
+        km: 'បាទ/ចាស មានសុវត្ថិភាព ១០០%។ រាល់ការគណនា ការបម្លែងទិន្នន័យ និងការបង្កើតរូបភាព QR Code ដំណើរការលើ Browser របស់អ្នកផ្ទាល់ ដោយមិនមានការបញ្ជូន ឬកត់ត្រាទិន្នន័យរបស់អ្នកលើ Server ឡើយ។',
+      },
+    },
+    {
+      question: {
+        en: 'Are Khmer numbers formatted according to official Cambodian standards?',
+        km: 'តើការបម្លែងលេខខ្មែរគោរពតាមស្តង់ដារផ្លូវការដែរឬទេ?',
+      },
+      answer: {
+        en: 'Yes. Our Khmer Number Converter and Cambodian Riel currency formatters strictly follow the Chuon Nath Khmer dictionary grammatical rules and National Bank of Cambodia (NBC) financial guidelines for writing amounts on bank cheques, commercial invoices, and legal contracts.',
+        km: 'បាទ/ចាស ត្រឹមត្រូវ។ ឧបករណ៍បម្លែងលេខខ្មែរ និងប្រាក់រៀល អនុវត្តតាមក្បួនវេយ្យាករណ៍នៃវចនានុក្រមសម្តេចព្រះសង្ឃរាជ ជួន ណាត និងសេចក្តីណែនាំរបស់ធនាគារជាតិនៃកម្ពុជា សម្រាប់ការសរសេរចំនួនទឹកប្រាក់លើមូលប្បទានប័ត្រ និងវិក្កយបត្រ។',
+      },
+    },
+    {
+      question: {
+        en: 'Can I use KhmerTools offline and on mobile devices?',
+        km: 'តើខ្ញុំអាចប្រើ KhmerTools លើទូរស័ព្ទដៃបានដែរឬទេ?',
+      },
+      answer: {
+        en: 'Yes. KhmerTools is fully responsive and optimized for mobile smartphones, tablets, laptops, and desktop displays. Once loaded, client-side tools run smoothly with zero latency even on slower network connections.',
+        km: 'បាទ/ចាស បានយ៉ាងងាយស្រួល។ KhmerTools ត្រូវបានរចនាឡើងឱ្យដំណើរការយ៉ាងរលូនលើទូរស័ព្ទដៃ ថេប្លេត និងកុំព្យូទ័រ ដោយមិនទាមទារការដំឡើងកម្មវិធីបន្ថែមឡើយ។',
+      },
+    },
+  ];
 
   const homeJsonLd = {
     '@context': 'https://schema.org',
@@ -261,49 +313,59 @@ export function HomePageClient() {
         </div>
       </section>
 
-      {/* All Tools Directory Notice Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-8 sm:p-10 shadow-xl border border-indigo-500/20">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
-              <Wrench className="w-3.5 h-3.5 text-indigo-400" />
-              <span>
-                {locale === 'km'
-                  ? 'ឧបករណ៍ទាំងអស់ ១៨ នៅក្នុង Topbar'
-                  : 'All 18 Utilities Accessible in Topbar'}
-              </span>
+      {/* All Tools Directory Section */}
+      <section id="tools" className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              <Layers className="w-4 h-4" />
+              <span>{locale === 'km' ? 'បញ្ជីឧបករណ៍ពេញលេញ' : 'All 18 Utilities'}</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+              {locale === 'km' ? 'ស្វែងរក និងប្រើប្រាស់ឧបករណ៍ទាំងអស់' : 'Explore All Tools & Utilities'}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               {locale === 'km'
-                ? 'ត្រូវការឧបករណ៍ផ្សេងទៀតមែនទេ?'
-                : 'Looking for another utility?'}
-            </h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              {locale === 'km'
-                ? 'ចូលប្រើប្រាស់ឧបករណ៍ទាំង ១៨ ប្រភេទភ្លាមៗ តាមរយៈម៉ឺនុយ "ឧបករណ៍" នៅលើ Topbar ខាងលើ ឬចុចស្វែងរក (Ctrl+K) ដោយមិនបាច់រង់ចាំ។ ដំណើរការលើ Browser និងមិនកត់ត្រាទិន្នន័យ។'
-                : 'Every tool is one click away via the "Tools" dropdown in the topbar or via instant search (Ctrl+K). 100% free, private, and client-side.'}
+                ? 'ឧបករណ៍នីមួយៗដំណើរការលើកុំព្យូទ័រ និងទូរស័ព្ទដៃ ដោយមិនកត់ត្រាទិន្នន័យរបស់អ្នកឡើយ។'
+                : 'Every tool operates 100% inside your browser with maximum speed and complete privacy.'}
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold">
             <button
               type="button"
-              onClick={() => setIsSearchOpen(true)}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
+              onClick={() => setSelectedFilter('all')}
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                selectedFilter === 'all'
+                  ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
             >
-              <Search className="w-4 h-4 text-indigo-600" />
-              <span>{locale === 'km' ? 'ស្វែងរកឧបករណ៍ (Ctrl+K)' : 'Search All Tools (Ctrl+K)'}</span>
+              {locale === 'km' ? 'ទាំងអស់' : 'All'} ({TOOLS.length})
             </button>
-
-            <Link
-              href="/#categories"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all"
-            >
-              <span>{t.categories}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            {(Object.keys(CATEGORIES) as ToolCategory[]).map((catKey) => (
+              <button
+                key={catKey}
+                type="button"
+                onClick={() => setSelectedFilter(catKey)}
+                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                  selectedFilter === catKey
+                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                {CATEGORIES[catKey].name[locale]}
+              </button>
+            ))}
           </div>
+        </div>
+
+        {/* Tools Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredTools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
         </div>
       </section>
 
@@ -423,6 +485,9 @@ export function HomePageClient() {
           </div>
         </div>
       </section>
+
+      {/* Homepage FAQ Section */}
+      <FAQSection faqs={homeFaqs} />
     </div>
   );
 }

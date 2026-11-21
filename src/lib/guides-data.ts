@@ -444,6 +444,357 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'khqr-and-bakong-payment-qr-specification-guide',
+    title: {
+      en: 'Complete Technical Guide to KHQR & Bakong Payment QR Standards',
+      km: 'មគ្គុទ្ទេសក៍បច្ចេកទេសពេញលេញអំពីស្ដង់ដារ KHQR និងប្រព័ន្ធទូទាត់បាគង',
+    },
+    summary: {
+      en: 'An in-depth engineering breakdown of the National Bank of Cambodia KHQR format, EMVCo TLV payload structures, CRC-16 checksums, and merchant integration best practices.',
+      km: 'ស្វែងយល់លម្អិតអំពីរចនាសម្ព័ន្ធបច្ចេកទេស KHQR របស់ធនាគារជាតិនៃកម្ពុជា រចនាសម្ព័ន្ធ EMVCo TLV ក្បួនគណនា CRC-16 និងការអនុវត្តល្អបំផុតសម្រាប់អាជីវកម្ម។',
+    },
+    readTime: '8 min read',
+    publishedAt: '2026-10-15',
+    updatedAt: '2026-11-20',
+    author: 'KhmerTools Editorial Team',
+    category: 'khmer',
+    tags: ['KHQR', 'Bakong', 'NBC', 'Fintech', 'EMVCo', 'QR Code', 'Cambodia'],
+    relatedToolSlugs: ['qr-code-generator', 'khmer-number-converter'],
+    sections: [
+      {
+        id: 'khqr-overview',
+        title: {
+          en: '1. What is KHQR and the Bakong Interbank Settlement System?',
+          km: '១. អ្វីទៅជា KHQR និងប្រព័ន្ធទូទាត់អន្តរធនាគារបាគង?',
+        },
+        content: {
+          en: 'KHQR is the universal QR code standard developed by the National Bank of Cambodia (NBC) to unify merchant payments across all Cambodian commercial banks, microfinance institutions (MFIs), and payment service providers. Powered by Bakong hyperledger blockchain technology, KHQR eliminates merchant confusion by replacing proprietary payment stands with a single interoperable QR code.\n\nWhether a customer uses ABA Bank, Wing, ACLEDA, Canadia, or TrueMoney, scanning a standard KHQR automatically executes cross-institution settlement in real-time, denominated in either Cambodian Riel (KHR) or US Dollars (USD).',
+          km: 'KHQR គឺជាស្ដង់ដារកូដ QR រួមដែលបង្កើតឡើងដោយធនាគារជាតិនៃកម្ពុជា ដើម្បីបង្រួបបង្រួមការទូទាត់ប្រាក់នៅកម្ពុជា។ ដំណើរការលើប្រព័ន្ធបាគង KHQR អនុញ្ញាតឱ្យអតិថិជនស្កេនទូទាត់ឆ្លងធនាគារបានយ៉ាងងាយស្រួល មិនថាប្រើ ABA, Wing, ACLEDA ឬធនាគារផ្សេងទៀតឡើយ។',
+        },
+      },
+      {
+        id: 'tlv-data-structure',
+        title: {
+          en: '2. Tag-Length-Value (TLV) Architecture in EMVCo QR Codes',
+          km: '២. រចនាសម្ព័ន្ធទិន្នន័យ Tag-Length-Value (TLV) តាមស្ដង់ដារ EMVCo',
+        },
+        content: {
+          en: 'KHQR strings follow the international EMVCo QR Code Specification for Payment Systems. The data is encoded as contiguous Tag-Length-Value (TLV) blocks:\n\n• Tag (2 digits): Identifies the data element (e.g., Tag "00" represents Payload Format Indicator).\n• Length (2 digits): Indicates the character count of the payload value (e.g., "02" means 2 characters follow).\n• Value (variable): The actual configuration string.\n\nKey mandatory tags in KHQR include:\n- Tag 00: Payload Format Indicator (Fixed value "01")\n- Tag 01: Point of Initiation Method ("11" for Static QR, "12" for Dynamic QR with fixed amount)\n- Tag 29–30: Merchant Account Information (Bakong Account ID, Merchant ID, Acquirer Bank code)\n- Tag 53: Transaction Currency ("116" for KHR, "840" for USD according to ISO 4217)\n- Tag 54: Transaction Amount (Present in dynamic invoices, omitted in generic merchant tips)\n- Tag 58: Country Code ("KH")\n- Tag 59: Merchant Name\n- Tag 60: Merchant City (e.g., "Phnom Penh")\n- Tag 63: CRC-16 Checksum (Always 4 hexadecimal characters).',
+          km: 'ទិន្នន័យ KHQR ប្រើទម្រង់ Tag-Length-Value (TLV) ដែលមានស្លាកលេខ ២ ខ្ទង់ ប្រវែងទិន្នន័យ ២ ខ្ទង់ និងតម្លៃទិន្នន័យ។ ឧទាហរណ៍ Tag 53 កំណត់រូបិយប័ណ្ណ (116 សម្រាប់រៀល 840 សម្រាប់ដុល្លារ) Tag 58 កំណត់ប្រទេស (KH) និង Tag 63 ផ្ទុកកូដឆែកកំហុស CRC-16។',
+        },
+      },
+      {
+        id: 'crc16-checksum-validation',
+        title: {
+          en: '3. Mathematical Integrity: CRC-16/CCITT-FALSE Checksum',
+          km: '៣. សុវត្ថិភាពទិន្នន័យ៖ ក្បួនគណនាឆែកកំហុស CRC-16/CCITT-FALSE',
+        },
+        content: {
+          en: 'To guarantee that scratched stickers, poor camera lighting, or network truncation never leads to funds being routed to an erroneous account, every KHQR payload concludes with Tag 63:\n\nFormat: "6304" followed by 4 hexadecimal digits (e.g., "6304ABCD").\n\nThe calculation algorithm uses polynomial 0x1021 with an initial value of 0xFFFF. Before computing the checksum, the string includes all characters up to and including "6304". Once the CRC is calculated, the resulting hex bytes are appended to finalize the QR payload. Any single bit-flip causes the checksum test to fail, instantly warning the payer before authorizing bank transactions.',
+          km: 'ដើម្បីធានាថាកូដ QR មិនត្រូវកែប្រែដោយចេតនា ឬស្កេនខុសដោយសារពន្លឺមិនគ្រប់គ្រាន់ រាល់ KHQR ទាំងអស់ត្រូវបានការពារដោយកូដ CRC-16 (Polynomial 0x1021) នៅចុងបញ្ចប់។ បើទោះជាខុសតួអក្សរតែមួយក៏កម្មវិធីធនាគារនឹងបដិសេធភ្លាមៗ។',
+        },
+      },
+      {
+        id: 'static-vs-dynamic-best-practices',
+        title: {
+          en: '4. Static vs Dynamic QR Codes for Cambodian Merchants',
+          km: '៤. ភាពខុសគ្នារវាង Static QR និង Dynamic QR សម្រាប់អាជីវកម្ម',
+        },
+        content: {
+          en: 'When deploying QR payment systems in Cambodia, businesses choose between two primary implementations:\n\n• Static KHQR (Sticker at checkout): Contains merchant ID and currency, but no transaction amount. The customer must manually type the exact price into their mobile banking app. Ideal for small retail shops, cafes, and tuk-tuk drivers.\n• Dynamic KHQR (POS & E-commerce checkout): Generated programmatically per order by integrating point-of-sale software. It contains the exact order total and invoice number. Customers simply scan and tap confirm without typing amounts, eliminating manual cashier overpayment or underpayment errors.',
+          km: 'Static QR គឺជាស្លាកដែលបិទនៅបញ្ជរទូទាត់ ដែលអតិថិជនត្រូវវាយបញ្ចូលចំនួនទឹកប្រាក់ដោយខ្លួនឯង។ ចំណែក Dynamic QR គឺបង្កើតឡើងដោយស្វ័យប្រវត្តិតាមវិក្កយបត្រនីមួយៗលើអេក្រង់ POS ឬវេបសាយ ដែលមានចំនួនទឹកប្រាក់រួចជាស្រេច ជួយការពារការវាយច្រឡំ។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'web-accessibility-wcag-contrast-color-guide',
+    title: {
+      en: 'Web Accessibility & WCAG 2.1 Color Contrast Guide for Designers',
+      km: 'មគ្គុទ្ទេសក៍ភាពងាយស្រួលលើគេហទំព័រ (WCAG 2.1) និងកម្រិតកុងត្រាសពណ៌',
+    },
+    summary: {
+      en: 'A comprehensive engineering guide on Web Content Accessibility Guidelines (WCAG 2.1), relative luminance mathematics, minimum contrast ratios (AA vs AAA), and accessible palette design.',
+      km: 'ស្វែងយល់ស៊ីជម្រៅអំពីស្តង់ដារភាពងាយស្រួល WCAG 2.1 ក្បួនគណនាកម្រិតកុងត្រាសពន្លឺរវាងអក្សរ និងផ្ទៃខាងក្រោយ និងការរចនាពណ៌ប្រកបដោយបរិយាបន្ន។',
+    },
+    readTime: '7 min read',
+    publishedAt: '2026-10-18',
+    updatedAt: '2026-11-20',
+    author: 'KhmerTools Editorial Team',
+    category: 'developer',
+    tags: ['WCAG', 'Accessibility', 'Color Contrast', 'UX Design', 'CSS', 'Frontend'],
+    relatedToolSlugs: ['color-converter'],
+    sections: [
+      {
+        id: 'why-accessibility-matters',
+        title: {
+          en: '1. Why Color Contrast Accessibility is Essential for Every Digital Product',
+          km: '១. ហេតុអ្វីបានជាកម្រិតកុងត្រាសពណ៌សំខាន់សម្រាប់ផលិតផលឌីជីថល?',
+        },
+        content: {
+          en: 'Over 2.2 billion people worldwide live with visual impairments, including partial sight, low contrast sensitivity, age-related vision deterioration, and color vision deficiency (color blindness such as deuteranopia and protanopia). Furthermore, situational visual impairments affect every user—such as viewing a smartphone in bright tropical sunlight or operating a device on low brightness mode.\n\nEnsuring high text-to-background contrast ensures that your content remains legible, legible, and legally compliant with modern international accessibility laws such as the US Section 508 and European Accessibility Act (EAA).',
+          km: 'មនុស្សជាង ២.២ ពាន់លាននាក់លើពិភពលោកមានបញ្ហាគំហើញ ដូចជាភ្នែកខ្សោយ ឬពិការភាពពណ៌។ លើសពីនេះ អ្នកប្រើប្រាស់ទូទៅក៏ជួបការលំបាកក្នុងការមើលអេក្រង់ទូរស័ព្ទពេលថ្ងៃក្តៅផងដែរ។ ការធានាកម្រិតកុងត្រាសពណ៌ជួយឱ្យអក្សរងាយស្រួលអានសម្រាប់មនុស្សគ្រប់គ្នា។',
+        },
+      },
+      {
+        id: 'wcag-conformance-levels',
+        title: {
+          en: '2. Understanding WCAG 2.1 Conformance Levels: AA vs AAA',
+          km: '២. ការយល់ដឹងអំពីកម្រិតស្តង់ដារ WCAG 2.1៖ AA និង AAA',
+        },
+        content: {
+          en: 'The W3C Web Content Accessibility Guidelines define strict numeric contrast ratios calculated from the relative luminance of the foreground and background colors:\n\n• Level AA (Minimum Industry Standard):\n  - Normal text (< 18pt regular or < 14pt bold): Minimum contrast ratio of 4.5:1.\n  - Large text (≥ 18pt regular or ≥ 14pt bold): Minimum contrast ratio of 3.0:1.\n  - UI components & graphical objects (icons, borders, focus rings): Minimum contrast ratio of 3.0:1.\n\n• Level AAA (Enhanced Accessibility Standard):\n  - Normal text: Minimum contrast ratio of 7.0:1.\n  - Large text: Minimum contrast ratio of 4.5:1.\n\nOur KhmerTools Color Converter automatically calculates these ratios in real-time, giving instant pass/fail feedback for both AA and AAA tiers.',
+          km: 'ស្តង់ដារ W3C កំណត់កម្រិតកុងត្រាសអប្បបរមា៖ កម្រិត AA ទាមទារកម្រិត 4.5:1 សម្រាប់អក្សរទូទៅ និង 3.0:1 សម្រាប់អក្សរធំ។ ចំណែកកម្រិត AAA ទាមទារកម្រិតខ្ពស់រហូតដល់ 7.0:1 សម្រាប់អក្សរទូទៅ។',
+        },
+      },
+      {
+        id: 'relative-luminance-formula',
+        title: {
+          en: '3. The Mathematical Formula Behind Relative Luminance',
+          km: '៣. រូបមន្តគណិតវិទ្យាគណនាកម្រិតពន្លឺ (Relative Luminance)',
+        },
+        content: {
+          en: 'Relative luminance (L) is defined as the relative brightness of any point in a colorspace, normalized to 0 for absolute black and 1 for absolute white. According to sRGB standards:\n\nFirst, non-linear 8-bit RGB components (0–255) are converted to linear color space:\nIf C_sRGB <= 0.04045, C_linear = C_sRGB / 12.92\nElse, C_linear = ((C_sRGB + 0.055) / 1.055) ^ 2.4\n\nThen, relative luminance is calculated using human perceptual eye sensitivity weightings:\nL = 0.2126 * R_linear + 0.7152 * G_linear + 0.0722 * B_linear\n\nNotice that human eyes perceive green light far brighter than red and blue light. Finally, contrast ratio is calculated as:\nContrast Ratio = (L1 + 0.05) / (L2 + 0.05), where L1 is the lighter color and L2 is the darker color.',
+          km: 'កម្រិតពន្លឺ L ត្រូវគណនាដោយផ្អែកលើការយល់ឃើញរបស់ភ្នែកមនុស្ស ដោយពន្លឺពណ៌បៃតងមានឥទ្ធិពលខ្លាំងជាងគេ (៧១.៥%) បន្ទាប់មកពណ៌ក្រហម (២១.២%) និងពណ៌ខៀវ (៧.២%)។ រូបមន្តកុងត្រាសចុងក្រោយគឺ (L1 + 0.05) / (L2 + 0.05)។',
+        },
+      },
+      {
+        id: 'accessible-palette-tips',
+        title: {
+          en: '4. Practical Tips for Building Dark and Light Mode Palettes',
+          km: '៤. គន្លឹះជាក់ស្តែងក្នុងការជ្រើសរើសពណ៌សម្រាប់ Dark Mode និង Light Mode',
+        },
+        content: {
+          en: 'When engineering UI systems with Tailwind CSS or CSS variables, avoid pure black (#000000) on pure white (#FFFFFF), as extreme contrast can induce eye fatigue and haloing for dyslexic users. Instead:\n\n• Use rich slate/zinc dark backgrounds (e.g., #0F172A or #1E293B) paired with off-white typography (#F8FAFC).\n• Test all button states (hover, focus, disabled, active) for independent contrast compliance.\n• Never rely solely on color to communicate state—always pair error and success colors with explicit icons and descriptive text labels.',
+          km: 'ជៀសវាងការប្រើផ្ទៃខ្មៅដិតពេក (#000000) ជាមួយអក្សរសសុទ្ធ (#FFFFFF) ព្រោះវាអាចបណ្តាលឱ្យចាំងភ្នែក។ គួរប្តូរមកប្រើផ្ទៃពណ៌ Slate/Zinc ជំនួសវិញ និងកុំប្រើតែពណ៌មួយមុខដើម្បីបង្ហាញដំណឹង (ត្រូវមានរូបតំណាង Icon អមជាមួយជានិច្ច)។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'salary-tax-and-withholding-tax-calculation-cambodia',
+    title: {
+      en: 'Tax on Salary & Withholding Tax Regulations in Cambodia: A Practical Guide',
+      km: 'មគ្គុទ្ទេសក៍គណនាពន្ធលើប្រាក់បៀវត្ស និងពន្ធកាត់ទុកនៅកម្ពុជា',
+    },
+    summary: {
+      en: 'A detailed reference guide on Cambodian General Department of Taxation (GDT) salary progressive tax brackets, tax credits for dependents, and loan interest calculation methods.',
+      km: 'ស្វែងយល់លម្អិតអំពីកាំពន្ធលើប្រាក់បៀវត្សតាមអត្រាកើនតាមថ្នាក់ នៃអគ្គនាយកដ្ឋានពន្ធដារ (GDT) ប្រាក់បន្ទុកគ្រួសារ និងក្បួនគណនាការប្រាក់កម្ចី។',
+    },
+    readTime: '8 min read',
+    publishedAt: '2026-10-22',
+    updatedAt: '2026-11-20',
+    author: 'KhmerTools Editorial Team',
+    category: 'khmer',
+    tags: ['Cambodia Tax', 'GDT', 'Salary Tax', 'Tax Brackets', 'Finance', 'Loan Calculator'],
+    relatedToolSlugs: ['loan-calculator', 'percentage-calculator'],
+    sections: [
+      {
+        id: 'tax-on-salary-overview',
+        title: {
+          en: '1. Overview of Tax on Salary (ToS) in the Kingdom of Cambodia',
+          km: '១. ទិដ្ឋភាពទូទៅនៃពន្ធលើប្រាក់បៀវត្ស (ToS) ក្នុងព្រះរាជាណាចក្រកម្ពុជា',
+        },
+        content: {
+          en: 'Under the Law on Taxation governed by the General Department of Taxation (GDT) under the Ministry of Economy and Finance, employers operating in Cambodia must withhold Tax on Salary from each monthly employee payment.\n\nTax on Salary applies on a progressive rate scale ranging from 0% to 20% on taxable salary. Resident individuals are taxed on both Cambodian-source and foreign-source salary, whereas non-residents are subject to a flat 20% withholding tax on Cambodian-source compensation.',
+          km: 'យោងតាមច្បាប់ស្តីពីសារពើពន្ធនៃអគ្គនាយកដ្ឋានពន្ធដារ (GDT) និយោជកនៅកម្ពុជាមានកាតព្វកិច្ចកាត់ទុកពន្ធលើប្រាក់បៀវត្សប្រចាំខែរបស់និយោជិត តាមអត្រាកើនតាមថ្នាក់ពី ០% ទៅ ២០% ចំពោះនិវាសនជន។',
+        },
+      },
+      {
+        id: 'progressive-tax-brackets',
+        title: {
+          en: '2. Official Progressive Tax Brackets for Resident Employees',
+          km: '២. កាំពន្ធលើប្រាក់បៀវត្សប្រចាំខែតាមអត្រាកើនតាមថ្នាក់',
+        },
+        content: {
+          en: 'The monthly taxable salary thresholds (denominated in Cambodian Riel) are structured into five progressive tax brackets:\n\n• Bracket 1 (0%): From 0 to 1,500,000 KHR (Tax amount: 0 KHR)\n• Bracket 2 (5%): From 1,500,001 to 2,000,000 KHR (Effective rate on excess above 1.5M KHR)\n• Bracket 3 (10%): From 2,000,001 to 8,500,000 KHR\n• Bracket 4 (15%): From 8,500,001 to 12,500,000 KHR\n• Bracket 5 (20%): Over 12,500,000 KHR\n\nBefore applying the tax brackets, employees are entitled to statutory family relief deductions (150,000 KHR per dependent child and non-working housewife spouse per month).',
+          km: 'កាំពន្ធប្រចាំខែគិតជាប្រាក់រៀលចែកជា ៥ ថ្នាក់៖ ពី ០ ដល់ ១,៥០០,០០០ រៀល (អត្រា ០%), ពី ១,៥០០,០០១ ដល់ ២,០០០,០០០ រៀល (អត្រា ៥%), ពី ២,០០០,០០១ ដល់ ៨,៥០០,០០០ រៀល (អត្រា ១០%), ពី ៨,៥០០,០០១ ដល់ ១២,៥០០,០០០ រៀល (អត្រា ១៥%) និងលើសពី ១២,៥០០,០០០ រៀល (អត្រា ២០%)។ បន្ទុកគ្រួសារត្រូវបានកាត់បន្ថយ ១៥០,០០០ រៀល ក្នុងម្នាក់ជារៀងរាល់ខែ។',
+        },
+      },
+      {
+        id: 'simple-vs-reducing-balance-loan',
+        title: {
+          en: '3. Financial Mathematics: Flat Interest vs Reducing Balance Loans',
+          km: '៣. គណិតវិទ្យាហិរញ្ញវត្ថុ៖ ការប្រាក់ថេរ (Flat) និងការប្រាក់ថយចុះ (Reducing)',
+        },
+        content: {
+          en: 'When borrowing from Cambodian commercial banks or microfinance institutions, understanding interest calculation mechanisms is critical to avoid paying hidden finance costs:\n\n• Flat Interest Rate (Simple Interest): Interest is calculated throughout the entire loan tenure on the original principal balance, regardless of how much capital has already been reimbursed. This results in an effective interest rate (EIR) roughly 1.8x higher than the nominal stated rate.\n• Reducing Balance (Amortizing Annuity): Monthly interest is computed strictly on the remaining outstanding principal. As you repay capital each month, the interest portion of your payment decreases while the capital portion increases.\n\nOur KhmerTools Loan Calculator implements the standard annuity amortization formula: M = P * [r(1+r)^n] / [(1+r)^n - 1], generating a transparent repayment schedule.',
+          km: 'ការប្រាក់ថេរ (Flat) គិតការប្រាក់លើប្រាក់ដើមដំបូងរហូតដល់ផុតកិច្ចសន្យា ដែលធ្វើឱ្យអត្រាការប្រាក់ជាក់ស្តែងខ្ពស់ជាងអត្រាប្រកាសជិត ២ ដង។ ចំណែកការប្រាក់ថយ (Reducing) គិតតែលើប្រាក់ដើមដែលនៅសល់ប៉ុណ្ណោះ ជួយសន្សំការប្រាក់បានច្រើនជាង។',
+        },
+      },
+      {
+        id: 'tax-compliance-best-practices',
+        title: {
+          en: '4. Record Keeping and Currency Conversion Rules (GDT Exchange Rates)',
+          km: '៤. ក្បួនបម្លែងរូបិយប័ណ្ណតាមអត្រាប្តូរប្រាក់ផ្លូវការរបស់អគ្គនាយកដ្ឋានពន្ធដារ',
+        },
+        content: {
+          en: 'While many salaries in Cambodia are negotiated in US Dollars (USD), tax filings must be declared exclusively in Cambodian Riel (KHR). For monthly salary declarations submitted via the GDT e-Filing system by the 25th of each following month, enterprises must use the official daily exchange rate published by the National Bank of Cambodia on the 15th of the tax period month.\n\nFailing to use official NBC exchange rates or failing to register employees under the National Social Security Fund (NSSF) can result in administrative fines and interest penalties.',
+          km: 'ទោះបីជាប្រាក់ខែបើកជាដុល្លារក៏ដោយ ការប្រកាសពន្ធត្រូវគិតជាប្រាក់រៀល ដោយប្រើអត្រាប្តូរប្រាក់ផ្លូវការរបស់ធនាគារជាតិនៃកម្ពុជា នៅថ្ងៃទី ១៥ នៃខែនីមួយៗ តាមប្រព័ន្ធ GDT e-Filing ត្រឹមថ្ងៃទី ២៥ នៃខែបន្ទាប់។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'data-encoding-standards-base64-url-hex-guide',
+    title: {
+      en: 'Complete Guide to Data Encoding: Base64, URL Encoding & Hexadecimal',
+      km: 'មគ្គុទ្ទេសក៍ពេញលេញអំពីស្តង់ដារ Encoding៖ Base64, URL Encoding និង Hex',
+    },
+    summary: {
+      en: 'A deep architectural dive into binary-to-text encoding algorithms, RFC 4648 Base64 bit-shifting, RFC 3986 URI percent-encoding, and their roles in modern web APIs.',
+      km: 'ស្វែងយល់លម្អិតអំពីក្បួនបម្លែងទិន្នន័យពី Binary ទៅជា Text ស្តង់ដារ Base64 តាម RFC 4648 ការបម្លែង URL Percent-Encoding តាម RFC 3986 និងការប្រើប្រាស់ក្នុង Web API។',
+    },
+    readTime: '7 min read',
+    publishedAt: '2026-10-25',
+    updatedAt: '2026-11-20',
+    author: 'KhmerTools Editorial Team',
+    category: 'developer',
+    tags: ['Base64', 'URL Encoding', 'Hexadecimal', 'Web Development', 'RFC 4648', 'APIs'],
+    relatedToolSlugs: ['base64-tool', 'url-encoder'],
+    sections: [
+      {
+        id: 'why-encoding-is-not-encryption',
+        title: {
+          en: '1. Encoding vs Encryption vs Hashing: Clearing the Confusion',
+          km: '១. ភាពខុសគ្នារវាង Encoding, Encryption និង Hashing',
+        },
+        content: {
+          en: 'Developers frequently confuse these three distinct data transformation concepts:\n\n• Encoding (e.g., Base64, URL Percent-Encoding): Transforms data into a different format using a publicly known standard so it can be safely transmitted across systems without corruption. It provides ZERO secrecy or confidentiality and can be decoded instantly without a password.\n• Encryption (e.g., AES-256, RSA): Transforms data into unreadable ciphertext specifically to protect confidentiality. It requires a private mathematical key to decrypt.\n• Hashing (e.g., SHA-256): A one-way mathematical function that converts arbitrary data into a fixed-length string. It cannot be reversed back to original plaintext.\n\nUnderstanding this distinction prevents severe security vulnerabilities like storing passwords encoded in Base64.',
+          km: 'Encoding គ្រាន់តែជាការបម្លែងទម្រង់ទិន្នន័យឱ្យស្រួលបញ្ជូនតាមបណ្តាញប៉ុណ្ណោះ មិនមែនជាការការពារសុវត្ថិភាពទិន្នន័យឡើយ នរណាក៏អាច Decode បានវិញដែរ។ ចំណែក Encryption ទាមទារកូនសោសម្ងាត់ដើម្បីមើលបាន ហើយ Hashing គឺជាក្បួនមួយផ្លូវដែលមិនអាចបកក្រោយបានឡើយ។',
+        },
+      },
+      {
+        id: 'base64-mathematical-mechanics',
+        title: {
+          en: '2. The Bit-Shifting Mechanics of Base64 (RFC 4648)',
+          km: '២. ក្បួនគណនា Bit-Shifting នៃស្តង់ដារ Base64 (RFC 4648)',
+        },
+        content: {
+          en: 'Base64 takes binary data (8-bit bytes) and represents it using 64 ASCII characters: A–Z (26), a–z (26), 0–9 (10), plus "+" and "/".\n\nHow the transformation works:\n1. Three 8-bit bytes (3 × 8 = 24 bits) are grouped together.\n2. The 24 bits are split into four 6-bit chunks (4 × 6 = 24 bits).\n3. Each 6-bit chunk (values 0–63) maps directly to one character in the Base64 alphabet table.\n\nIf the total byte length is not divisible by 3, padding characters ("=") are appended at the end. Because 3 bytes become 4 characters, Base64 encoding increases data size by approximately 33%.',
+          km: 'Base64 យកទិន្នន័យ 3 Bytes (24 Bits) បំបែកជា 4 ចំណែក (ចំណែកនីមួយៗមាន 6 Bits) ហើយបម្លែងទៅជាតួអក្សរ ASCII ចំនួន ៦៤ តួ (A-Z, a-z, 0-9, +, /)។ ដោយសារហេតុនេះ ទំហំទិន្នន័យនឹងកើនឡើងប្រមាណ ៣៣% បន្ទាប់ពី Encode រួច។',
+        },
+      },
+      {
+        id: 'url-percent-encoding-rfc-3986',
+        title: {
+          en: '3. URL Percent-Encoding and Query Parameter Safety (RFC 3986)',
+          km: '៣. ស្តង់ដារ URL Percent-Encoding សម្រាប់ការបញ្ជូនទិន្នន័យតាម Web (RFC 3986)',
+        },
+        content: {
+          en: 'Uniform Resource Identifiers (URIs) are restricted to a small subset of ASCII characters. Any character outside this range—including spaces, Khmer Unicode script, and reserved URL delimiters like "&", "=", and "?"—must be percent-encoded.\n\nIn percent-encoding:\n• A character is converted to its UTF-8 byte representation.\n• Each byte is written as a percent sign ("%") followed by two hexadecimal digits.\n\nFor example, the Khmer word "ខ្មែរ" encodes into "%E1%9E%81%E1%9E%D2%E1%9E%98%E1%97%82%E1%9E%9A". Our KhmerTools URL Encoder handles multi-byte Unicode strings with full compliance to RFC 3986 standards.',
+          km: 'តួអក្សរពិសេស ចន្លោះទំនេរ (Space) និងអក្សរខ្មែរ មិនអាចដាក់ផ្ទាល់លើតំណភ្ជាប់ URL បានឡើយ។ ពួកវាត្រូវបម្លែងជាទម្រង់ Percent-Encoding (ឧទាហរណ៍ ពាក្យ "ខ្មែរ" បម្លែងទៅជាកូដ UTF-8 Hex ដែលមានសញ្ញា % នៅពីមុខ) ដើម្បីការពារកំហុសក្នុងការបើកគេហទំព័រ។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'khmer-unicode-typography-and-rendering-engine-guide',
+    title: {
+      en: 'Khmer Unicode Typography & Complex Font Rendering Engine Guide',
+      km: 'មគ្គុទ្ទេសក៍អក្សរសិល្ប៍យូនីកូដខ្មែរ និងដំណើរការ Rendering អក្សរខ្មែរលើកុំព្យូទ័រ',
+    },
+    summary: {
+      en: 'A technical exploration of the Khmer Unicode block (U+1780 to U+17FF), OpenType HarfBuzz shaping engines, consonant cluster stacking (ជើង), and zero-width spaces in modern web design.',
+      km: 'ស្វែងយល់លម្អិតអំពីប្លុកយូនីកូដខ្មែរ (U+1780 ដល់ U+17FF) ដំណើរការតម្រៀបជើងអក្សររបស់ HarfBuzz OpenType និងការប្រើប្រាស់ Zero-Width Space លើគេហទំព័រ។',
+    },
+    readTime: '8 min read',
+    publishedAt: '2026-10-28',
+    updatedAt: '2026-11-20',
+    author: 'KhmerTools Editorial Team',
+    category: 'khmer',
+    tags: ['Khmer Unicode', 'Typography', 'OpenType', 'HarfBuzz', 'Fonts', 'CSS'],
+    relatedToolSlugs: ['khmer-text-utilities', 'khmer-number-converter'],
+    sections: [
+      {
+        id: 'unicode-standard-history',
+        title: {
+          en: '1. History and Structure of the Khmer Unicode Standard (ISO 10646)',
+          km: '១. ប្រវត្តិ និងរចនាសម្ព័ន្ធនៃស្តង់ដារយូនីកូដខ្មែរ (ISO 10646)',
+        },
+        content: {
+          en: 'Before the adoption of the standardized Khmer Unicode block in Unicode 3.0 (1999), Cambodian digital typing relied on chaotic legacy ASCII font hacks (such as Limon, ABC, and K冗) that hijacked Latin glyphs. This made search, copy-pasting, and translation impossible.\n\nThe standardized Khmer Unicode range spans from U+1780 through U+17FF:\n• Consonants (ព្យញ្ជនៈ): 33 letters from ក (U+1780) to អ (U+17A2)\n• Independent Vowels (ស្រៈពេញតួ): From ឣ to ឭ\n• Dependent Vowels (ស្រៈនិស្ស័យ): Combining diacritic marks from ា to ៅ\n• Coeng Sign (ជើង): U+17D2 (Subscript consonant indicator)\n• Numerals (លេខ): ០ to ៩ (U+17E0 to U+17E9)\n• Punctuation: Khan (។), Bariyosan (៕), Lekhto (ៗ).',
+          km: 'មុនពេលមានយូនីកូដ ការវាយអត្ថបទខ្មែរពឹងផ្អែកលើពុម្ពអក្សរចាស់ៗដូចជា Limon ដែលធ្វើឱ្យមិនអាច Search ឬបកប្រែបានឡើយ។ យូនីកូដខ្មែរ (U+1780 ដល់ U+17FF) បានកំណត់លេខកូដអន្តរជាតិត្រឹមត្រូវសម្រាប់ព្យញ្ជនៈ ស្រៈ ជើងអក្សរ លេខ និងសញ្ញាវណ្ណយុត្តិខ្មែរទាំងអស់។',
+        },
+      },
+      {
+        id: 'opentype-shaping-engine',
+        title: {
+          en: '2. How OpenType Shaping Engines (HarfBuzz & DirectWrite) Render Khmer',
+          km: '២. ដំណើរការតម្រៀបស្រៈ និងជើងអក្សររបស់ម៉ាស៊ីន OpenType (HarfBuzz)',
+        },
+        content: {
+          en: 'Unlike Latin scripts where characters are rendered sequentially from left to right, Khmer is an abugida script with complex non-linear typography:\n\n• Consonant Stacking: When the invisible Coeng character (U+17D2) precedes a consonant, the rendering engine dynamically swaps the glyph to its subscript footer (e.g., ក + ្ + ត = ក្ត).\n• Vowel Reordering: In typed order, the vowel ស្រៈអេ (U+17C1) is typed AFTER the consonant (e.g., ក + េ), but the OpenType shaping engine (HarfBuzz on Linux/Android/macOS, DirectWrite on Windows) physically shifts the glyph to the LEFT of the consonant on screen (គេ).\n• Multi-Level Glyphs: Khmer words can stack up to four vertical layers (Top diacritic + Consonant + First Subscript + Second Subscript). Modern web typography requires fonts like Kantumruy Pro and Battambang that feature comprehensive GPOS/GSUB lookup tables.',
+          km: 'អក្សរខ្មែរមិនមែនដើរពីឆ្វេងទៅស្តាំត្រង់ៗនោះទេ។ ពេលវាយ ស្រៈអេ ត្រូវវាយក្រោយព្យញ្ជនៈ ប៉ុន្តែម៉ាស៊ីន Rendering នឹងរុញរូបរាងស្រៈទៅនៅខាងមុខវិញ។ ចំណែកសញ្ញាជើង (U+17D2) នឹងបម្លែងព្យញ្ជនៈបន្ទាប់ឱ្យទៅជាជើងនៅខាងក្រោម។',
+        },
+      },
+      {
+        id: 'zero-width-space-line-breaking',
+        title: {
+          en: '3. Zero-Width Space (ZWSP) and Automatic Word Segmentation',
+          km: '៣. សារៈសំខាន់នៃ Zero-Width Space (ZWSP) ក្នុងការចុះបន្ទាត់អត្ថបទខ្មែរ',
+        },
+        content: {
+          en: 'Khmer text does not use visible whitespace between words; spaces are reserved exclusively to separate phrases and sentences. Because web browsers break lines at spaces, displaying unsegmented Khmer text often results in words being broken in the middle of syllables, destroying legibility.\n\nTo solve this, developers insert the invisible Zero-Width Space character (ZWSP, U+200B) between words. Modern CSS also supports "word-break: break-word" and browser natural language segmentation dictionaries, ensuring clean wrap behavior across mobile screen widths.',
+          km: 'ភាសាខ្មែរមិនមានដកឃ្លារវាងពាក្យនោះទេ។ ដើម្បីកុំឱ្យ Browser កាត់ក្បាលកាត់កន្ទុយពាក្យពេលចុះបន្ទាត់ អ្នកសរសេរគេហទំព័រត្រូវប្រើតួអក្សរមើលមិនឃើញ Zero-Width Space (U+200B) នៅចន្លោះពាក្យនីមួយៗ ឬប្រើ CSS កំណត់ក្បួន break-word ឱ្យបានត្រឹមត្រូវ។',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cryptographic-hashing-and-uuid-v4-generation-guide',
+    title: {
+      en: 'Cryptographic Hashing & UUID v4 Architecture: A Web Developer Guide',
+      km: 'មគ្គុទ្ទេសក៍ស្តីពី Cryptographic Hashing និងក្បួនបង្កើត UUID v4 សម្រាប់ Web Developer',
+    },
+    summary: {
+      en: 'An engineering overview of SHA-256, MD5, collision resistance, RFC 4122 Universally Unique Identifiers (UUID v4), and cryptographically secure pseudorandom number generators (CSPRNG).',
+      km: 'ស្វែងយល់លម្អិតអំពីក្បួន Hash ដូចជា SHA-256 និង MD5 ភាពធន់នឹងការជាន់គ្នា (Collisions) ស្តង់ដារ UUID v4 តាម RFC 4122 និងការបង្កើតលេខចៃដន្យប្រកបដោយសុវត្ថិភាព។',
+    },
+    readTime: '7 min read',
+    publishedAt: '2026-11-01',
+    updatedAt: '2026-11-20',
+    author: 'KhmerTools Editorial Team',
+    category: 'developer',
+    tags: ['Cryptography', 'UUID', 'SHA-256', 'Hashing', 'Security', 'RFC 4122'],
+    relatedToolSlugs: ['uuid-generator', 'json-formatter'],
+    sections: [
+      {
+        id: 'what-is-cryptographic-hash',
+        title: {
+          en: '1. Fundamentals of Cryptographic Hash Functions',
+          km: '១. មូលដ្ឋានគ្រឹះនៃមុខងារ Cryptographic Hash',
+        },
+        content: {
+          en: 'A cryptographic hash function takes arbitrary-length input data and maps it deterministically to a fixed-size byte array. A secure cryptographic hash must satisfy three mathematical properties:\n\n• Pre-image Resistance (One-Way): Given a hash value h, it is computationally infeasible to find input m such that hash(m) = h.\n• Second Pre-image Resistance (Weak Collision Resistance): Given input m1, it is infeasible to find a distinct input m2 such that hash(m1) = hash(m2).\n• Collision Resistance (Strong Collision Resistance): It is infeasible to find any two arbitrary distinct inputs m1 and m2 that produce the identical hash output.\n\nWhile legacy algorithms like MD5 and SHA-1 have suffered collision attacks and should never be used for password hashing, SHA-256 remains the global industry standard for integrity verification, Git commits, and blockchain transactions.',
+          km: 'មុខងារ Hash យកទិន្នន័យទំហំណាក៏ដោយ បម្លែងទៅជាកូដប្រវែងថេរ។ ក្បួន Hash ដែលមានសុវត្ថិភាពត្រូវតែជាក្បួនមួយផ្លូវ (មិនអាចបកទៅវិញបាន) និងមិនអាចរកឃើញទិន្នន័យពីរផ្សេងគ្នាដែលមានកូដ Hash ដូចគ្នាឡើយ។ SHA-256 គឺជាស្តង់ដារសុវត្ថិភាពអន្តរជាតិដែលត្រូវបានប្រើប្រាស់ទូទាំងពិភពលោក។',
+        },
+      },
+      {
+        id: 'uuid-v4-anatomy',
+        title: {
+          en: '2. The Internal Anatomy of RFC 4122 UUID Version 4',
+          km: '២. រចនាសម្ព័ន្ធខាងក្នុងនៃលេខសម្គាល់ UUID v4 តាមស្តង់ដារ RFC 4122',
+        },
+        content: {
+          en: 'A Universally Unique Identifier (UUID) is a 128-bit value formatted as 32 hexadecimal digits separated by hyphens into five groups: 8-4-4-4-12 (e.g., "123e4567-e89b-12d3-a456-426614174000").\n\nIn Version 4 (Randomly Generated UUID):\n• Out of 128 total bits, 122 bits are purely random entropy.\n• 4 bits specify the Version: The first digit of the third group is fixed to "4" (e.g., "4xxx").\n• 2 bits specify the Variant: The first digit of the fourth group is fixed to 8, 9, A, or B (defining the standard RFC 4122 Leach-Salz variant).\n\nThe total number of possible UUID v4 combinations is 2^122 (approx. 5.3 × 10^36). To have a 50% probability of a single collision, one would need to generate 1 billion UUIDs every second for roughly 85 years.',
+          km: 'UUID v4 គឺជាលេខសម្គាល់ ១២៨ ប៊ីត ដែលមានរូបរាងជា ៣២ តួអក្សរ Hex បែងចែកជា ៥ ក្រុម។ វាមាន ១២២ ប៊ីតជាទិន្នន័យចៃដន្យសុទ្ធសាធ។ ចំនួនលទ្ធភាពសរុបគឺ ២^១២២ ដែលស្មើនឹង 5.3 x 10^36 ធ្វើឱ្យឱកាសជាន់គ្នានៃលេខសម្គាល់គឺស្ទើរតែស្មើនឹងសូន្យ។',
+        },
+      },
+      {
+        id: 'csprng-browser-security',
+        title: {
+          en: '3. Browser Cryptography: Math.random() vs crypto.getRandomValues()',
+          km: '៣. សុវត្ថិភាពក្នុង Browser៖ ភាពខុសគ្នារវាង Math.random() និង crypto.getRandomValues()',
+        },
+        content: {
+          en: 'Many rookie developers mistakenly generate UUIDs or security tokens using JavaScript\'s built-in "Math.random()". However, "Math.random()" is a pseudo-random number generator (PRNG) typically based on the xorshift128+ algorithm, which is entirely predictable after observing a few outputs.\n\nFor secure UUIDs and cryptographic keys, web applications MUST utilize the Web Cryptography API: "window.crypto.getRandomValues()". This interface draws entropy directly from the underlying operating system kernel (such as /dev/urandom on Unix or CryptGenRandom on Windows), ensuring cryptographically secure, unpredictable values.',
+          km: 'ការបង្កើតលេខសម្គាល់សម្ងាត់មិនត្រូវប្រើ Math.random() ឡើយ ព្រោះវាជាក្បួនដែលគេអាចទាយដឹងជាមុនបាន។ ផ្ទុយទៅវិញ ត្រូវតែប្រើ Web Crypto API "crypto.getRandomValues()" ដែលទាញយកភាពចៃដន្យពីប្រព័ន្ធប្រតិបត្តិការផ្ទាល់ (OS Kernel) ធានាសុវត្ថិភាព ១០០%។',
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
