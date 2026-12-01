@@ -2,7 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 
-import { SITE_URL } from '@/lib/site-config';
+import Link from 'next/link';
+import { SITE_URL, CONTACT_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Terms of Service | KhmerTools 🇰🇭',
@@ -28,7 +29,7 @@ export default function TermsPage() {
         </h1>
 
         <p className="text-xs text-slate-400">
-          Last updated: September 2026
+          Last updated: December 2026
         </p>
 
         <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -61,10 +62,21 @@ export default function TermsPage() {
           </p>
 
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            5. Changes to Terms
+            5. Changes to Terms &amp; Contact
           </h2>
           <p>
-            We reserve the right to modify these terms at any time. Continued use of the website following any changes signifies acceptance of the revised terms.
+            We reserve the right to modify these terms at any time. Continued use of the website following any changes signifies acceptance of the revised terms. For questions about these Terms, please reach out via our{' '}
+            <Link href="/contact" className="text-indigo-600 dark:text-indigo-400 underline font-medium">
+              contact page
+            </Link>{' '}
+            or email{' '}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-mono text-xs text-indigo-600 dark:text-indigo-400 underline"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            .
           </p>
         </div>
       </div>

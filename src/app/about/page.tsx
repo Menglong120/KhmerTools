@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { ShieldCheck, Heart, Sparkles, Zap, Laptop, Target } from 'lucide-react';
 
-import { SITE_URL } from '@/lib/site-config';
+import Link from 'next/link';
+import { SITE_URL, CONTACT_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'About Us | KhmerTools 🇰🇭',
@@ -90,7 +91,7 @@ export default function AboutPage() {
             <span>Technical Standards & Open Architecture</span>
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            KhmerTools is engineered using modern Next.js 15, TypeScript, and standard Web Cryptography APIs. All linguistic utilities follow the Chuon Nath Khmer dictionary conventions, National Bank of Cambodia financial writing directives, and international standards including IETF RFC 8259 (JSON), RFC 4122 (UUID), and Unicode Standard 15.0 Khmer Block specifications.
+            KhmerTools is engineered using modern Next.js 16, TypeScript, and standard Web Cryptography APIs. All linguistic utilities follow the Chuon Nath Khmer dictionary conventions, National Bank of Cambodia financial writing directives, and international standards including IETF RFC 8259 (JSON), RFC 4122 (UUID), and Unicode Standard 15.0 Khmer Block specifications.
           </p>
         </div>
 
@@ -99,10 +100,24 @@ export default function AboutPage() {
         <div className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-amber-500" />
-            <span>Community & Editorial Standards</span>
+            <span>Community, Publisher &amp; Editorial Standards</span>
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Our educational guides and tool documentations are authored and verified by developers and native Khmer linguistic contributors. We ensure every guide is fact-checked against historical epigraphy, official regulatory publications, and authoritative computer science specifications.
+            KhmerTools (<span className="font-mono text-xs">{SITE_URL}</span>) is maintained independently in Cambodia by <strong>Menglong Sambo</strong> and contributing Khmer linguistic reviewers. Every educational guide and tool specification is cross-checked against historical epigraphy, official National Bank of Cambodia (NBC) and General Department of Taxation (GDT) publications, and authoritative computer science RFCs.
+          </p>
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Have a correction, bug report, or tool request? Reach our maintainer directly at{' '}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-mono text-xs text-indigo-600 dark:text-indigo-400 underline"
+            >
+              {CONTACT_EMAIL}
+            </a>{' '}
+            or submit feedback on our{' '}
+            <Link href="/contact" className="text-indigo-600 dark:text-indigo-400 underline font-medium">
+              Contact page
+            </Link>
+            .
           </p>
         </div>
       </div>

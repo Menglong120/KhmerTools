@@ -4,15 +4,35 @@ import React, { useState } from 'react';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { Send, CheckCircle2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { CONTACT_EMAIL, SITE_URL } from '@/lib/site-config';
 
 export function ContactClient() {
   const { locale } = useApp();
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '', toolRequest: '' });
 
+  const buildMailtoHref = () => {
+    const subject = formData.toolRequest
+      ? `[KhmerTools Feedback] ${formData.toolRequest}`
+      : `[KhmerTools Feedback] Message from ${formData.name || 'Visitor'}`;
+    const bodyLines = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      ...(formData.toolRequest ? [`Tool Request: ${formData.toolRequest}`] : []),
+      `Site: ${SITE_URL}`,
+      '',
+      formData.message,
+    ];
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const mailtoHref = buildMailtoHref();
     setSubmitted(true);
+    if (typeof window !== 'undefined') {
+      window.location.href = mailtoHref;
+    }
   };
 
   return (
@@ -33,10 +53,10 @@ export function ContactClient() {
           <div className="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span>Direct Publisher Email:</span>
             <a
-              href="mailto:support@khmertools.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="font-mono font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
             >
-              support@khmertools.com
+              {CONTACT_EMAIL}
             </a>
           </div>
         </div>
@@ -45,13 +65,29 @@ export function ContactClient() {
           <div className="p-8 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center space-y-3">
             <CheckCircle2 className="w-12 h-12 text-emerald-600 dark:text-emerald-400 mx-auto" />
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              {locale === 'km' ? 'សូមអរគុណសម្រាប់សាររបស់អ្នក!' : 'Thank You for Your Feedback!'}
+              {locale === 'km' ? 'សូមអរគុណសម្រាប់សាររបស់អ្នក!' : 'Your Email Draft Is Ready!'}
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300">
               {locale === 'km'
-                ? 'យើងខ្ញុំបានទទួលសាររបស់អ្នករួចរាល់ហើយ និងកំពុងបន្តកែលម្អ KhmerTools ឱ្យកាន់តែប្រសើរឡើង។'
-                : 'Your message has been received. Thank you for helping make KhmerTools better for everyone.'}
+                ? `កម្មវិធីអ៊ីមែលរបស់អ្នកត្រូវបានបើកដើម្បីផ្ញើទៅ ${CONTACT_EMAIL}។ ប្រសិនបើវាមិនបើកដោយស្វ័យប្រវត្តិ សូមចុចប៊ូតុងខាងក្រោម។`
+                : `Your mail client was opened to send your message to ${CONTACT_EMAIL}. If it did not open automatically, click below or email us directly.`}
             </p>
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={buildMailtoHref()}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>{locale === 'km' ? 'បើកកម្មវិធីអ៊ីមែល' : 'Open Email Draft'}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="px-4 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100/50 dark:hover:bg-emerald-900/30 transition-colors cursor-pointer"
+              >
+                {locale === 'km' ? 'កែសម្រួលសារ' : 'Edit Message'}
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">

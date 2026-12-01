@@ -13,3 +13,6 @@ export const SITE_DESCRIPTION =
 
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-9240559538885165';
+
+export const CONTACT_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'sambomenglong@gmail.com';

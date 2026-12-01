@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { ShieldCheck, Lock, EyeOff } from 'lucide-react';
 
-import { SITE_URL } from '@/lib/site-config';
+import Link from 'next/link';
+import { SITE_URL, CONTACT_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | KhmerTools 🇰🇭',
@@ -29,7 +30,7 @@ export default function PrivacyPage() {
         </h1>
 
         <p className="text-xs text-slate-400">
-          Last updated: October 2026
+          Last updated: December 2026
         </p>
 
         <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm leading-relaxed flex items-start gap-3">
@@ -96,8 +97,18 @@ export default function PrivacyPage() {
             5. Contact Us
           </h2>
           <p>
-            If you have questions, feedback, or concerns regarding this Privacy Policy, please contact our team through our contact page or by emailing{' '}
-            <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400">support@khmertools.com</span>.
+            If you have questions, feedback, or concerns regarding this Privacy Policy, please contact our team through our{' '}
+            <Link href="/contact" className="text-indigo-600 dark:text-indigo-400 underline font-medium">
+              contact page
+            </Link>{' '}
+            or by emailing{' '}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-mono text-xs text-indigo-600 dark:text-indigo-400 underline"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            .
           </p>
         </div>
       </div>

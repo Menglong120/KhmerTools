@@ -204,7 +204,7 @@ export function QrGenerator() {
   const [qrType, setQrType] = useState<QrType>('url');
 
   // Input Data States
-  const [url, setUrl] = useState<string>('https://khmertools.com');
+  const [url, setUrl] = useState<string>('https://khmer-tool.sbs');
   const [text, setText] = useState<string>('KhmerTools 🇰🇭 - Fast, Free & Useful Online Utilities');
   const [wifiSsid, setWifiSsid] = useState<string>('KhmerTools_Guest');
   const [wifiPass, setWifiPass] = useState<string>('khmer123456');
@@ -216,7 +216,7 @@ export function QrGenerator() {
   const [phone, setPhone] = useState<string>('+85512345678');
   const [smsPhone, setSmsPhone] = useState<string>('+85512345678');
   const [smsBody, setSmsBody] = useState<string>('Hello from KhmerTools!');
-  const [emailTo, setEmailTo] = useState<string>('hello@khmertools.com');
+  const [emailTo, setEmailTo] = useState<string>('sambomenglong@gmail.com');
   const [emailSubject, setEmailSubject] = useState<string>('Inquiry from KhmerTools');
   const [emailBody, setEmailBody] = useState<string>('Hello KhmerTools team,');
   const [contactName, setContactName] = useState<string>('Sokha Chan');
@@ -224,11 +224,11 @@ export function QrGenerator() {
   const [contactEmail, setContactEmail] = useState<string>('sokha@example.com');
   const [contactOrg, setContactOrg] = useState<string>('KhmerTools');
   const [contactTitle, setContactTitle] = useState<string>('Founder');
-  const [contactUrl, setContactUrl] = useState<string>('https://khmertools.com');
+  const [contactUrl, setContactUrl] = useState<string>('https://khmer-tool.sbs');
   const [locationQuery, setLocationQuery] = useState<string>('Phnom Penh, Cambodia');
 
   // Dedicated Login / Credentials Mode
-  const [credUsername, setCredUsername] = useState<string>('admin@khmertools.com');
+  const [credUsername, setCredUsername] = useState<string>('admin@khmer-tool.sbs');
   const [credPassword, setCredPassword] = useState<string>('P@ssword2026!');
   const [credService, setCredService] = useState<string>('Company Wi-Fi / Portal');
 
@@ -358,7 +358,7 @@ export function QrGenerator() {
 
     // 2. Generate QR matrix data
     const effectiveEc = logoSrc ? 'H' : errorCorrection;
-    const qrData = QRCode.create(payload || 'https://khmertools.com', {
+    const qrData = QRCode.create(payload || 'https://khmer-tool.sbs', {
       errorCorrectionLevel: effectiveEc,
     });
     const moduleCount = qrData.modules.size;
@@ -686,7 +686,7 @@ export function QrGenerator() {
       ctx.textAlign = 'center';
       ctx.fillStyle = qrColor + '55';
       ctx.font = `${Math.round(exportWidth * 0.018)}px sans-serif`;
-      ctx.fillText('KhmerTools.com • Free & Private', exportWidth / 2, canvasHeight - 10);
+      ctx.fillText('khmer-tool.sbs • Free & Private', exportWidth / 2, canvasHeight - 10);
     }
 
       return canvas;
@@ -768,7 +768,7 @@ export function QrGenerator() {
   // Download SVG Vector (Infinite Scaling for Print)
   const downloadSvg = async () => {
     try {
-      const svgString = await QRCode.toString(payload || 'https://khmertools.com', {
+      const svgString = await QRCode.toString(payload || 'https://khmer-tool.sbs', {
         type: 'svg',
         margin: qrMargin,
         color: {
@@ -837,7 +837,7 @@ export function QrGenerator() {
         <body>
           <div class="title">${cardTitle || 'KhmerTools QR Code'}</div>
           <img src="${qrDataUrl}" onload="window.print();window.close();" />
-          <div class="caption">Generated with KhmerTools.com • 100% Free & Private</div>
+          <div class="caption">Generated with khmer-tool.sbs • 100% Free & Private</div>
         </body>
       </html>
     `);
