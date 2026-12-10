@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { SITE_URL, CONTACT_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'About Us | KhmerTools 🇰🇭',
+  title: 'About Us',
   description: 'Learn about the mission, values, and client-side architecture of KhmerTools 🇰🇭.',
   alternates: {
     canonical: '/about',
@@ -38,7 +38,10 @@ export default function AboutPage() {
         </p>
 
         <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Our core mission is two-fold: preserving and standardizing digital Khmer typographic traditions—such as formal Chuon Nath numeral-to-word conversions and Buddhist Era calendar calculations—while delivering high-performance, private developer utilities that never expose proprietary information to third-party servers.
+          The pages that define this site are the Cambodian ones: spelling Riel and dollar amounts in Khmer words for cheques and invoices, converting a Gregorian date to the Buddhist Era used in Cambodia (the year turns after Visak Bochea, not on 1 January), counting Khmer text and removing zero-width spaces, and repairing Khmer Unicode order. Loan, age, percentage, BMI, and date calculators sit beside those tools. A smaller set of browser-only developer utilities is available for people who already use the site.
+        </p>
+        <p lang="km" className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          ទំព័រដែលកំណត់ KhmerTools គឺទំព័រសម្រាប់កម្ពុជា៖ សរសេរចំនួនរៀល និងដុល្លារជាអក្សរខ្មែរ បម្លែងថ្ងៃខែទៅពុទ្ធសករាជ (ឆ្នាំប្តូរក្រោយវិសាខបូជា) រាប់អត្ថបទខ្មែរ លុបចន្លោះមើលមិនឃើញ និងជួសជុលលំដាប់យូនីកូដ។ ម៉ាស៊ីនគិតកម្ចី អាយុ ភាគរយ BMI និងថ្ងៃខែ នៅជាប់ឧបករណ៍ទាំងនោះ។ ឧបករណ៍អ្នកសរសេរកម្មវិធីមួយចំនួនដំណើរការក្នុងកម្មវិធីរុករក។
         </p>
 
         <hr className="border-slate-100 dark:border-slate-800" />

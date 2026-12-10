@@ -31,15 +31,17 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     return { title: 'Category Not Found' };
   }
 
+  const editorial = CATEGORY_EDITORIAL[category as ToolCategory];
+
   return {
-    title: `${cat.name.en} - Online Tools & Converters | KhmerTools 🇰🇭`,
-    description: `${cat.description.en}. 100% free, fast, and private browser-based utilities for Cambodia and developers.`,
+    title: editorial.metaTitle,
+    description: editorial.metaDescription,
     alternates: {
       canonical: `/category/${category}`,
     },
     openGraph: {
-      title: `${cat.name.en} | KhmerTools 🇰🇭`,
-      description: cat.description.en,
+      title: `${editorial.metaTitle} | KhmerTools 🇰🇭`,
+      description: editorial.metaDescription,
       url: `${SITE_URL}/category/${category}`,
     },
   };
@@ -48,6 +50,8 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 const CATEGORY_EDITORIAL: Record<
   ToolCategory,
   {
+    metaTitle: string;
+    metaDescription: string;
     aboutTitle: string;
     aboutText: string;
     aboutTextKm: string;
@@ -56,6 +60,9 @@ const CATEGORY_EDITORIAL: Record<
   }
 > = {
   khmer: {
+    metaTitle: 'Khmer Tools — Numerals, Buddhist Era Dates & Unicode Fixers',
+    metaDescription:
+      'Khmer-language tools for Cambodia: spell Riel amounts in Khmer words, convert numerals, convert Gregorian dates to Buddhist Era (ព.ស.), remove zero-width spaces, and repair Khmer Unicode order. Everything runs in your browser.',
     aboutTitle: 'About Khmer Language & Cultural Tools',
     aboutText:
       'Our Khmer Language & Cultural suite provides specialized utilities tailored to the unique typographic, mathematical, and historical traditions of the Khmer script. From converting numbers into official Chuon Nath dictionary words for legal contracts and bank checks to computing Buddhist Era calendar years and removing invisible Zero-Width Spaces (ZWSP), these tools bridge centuries-old Cambodian heritage with modern digital publishing standards.',
@@ -72,6 +79,9 @@ const CATEGORY_EDITORIAL: Record<
     ],
   },
   calculator: {
+    metaTitle: 'Daily Calculators — Loan, Age, BMI, Percentage & Date',
+    metaDescription:
+      'Free browser-based calculators for loan repayments, exact age, BMI, percentage change, and date differences. Instant results in USD and Khmer Riel — nothing is sent to a server.',
     aboutTitle: 'About Daily Life & Financial Calculators',
     aboutText:
       'Our Calculators collection delivers accurate, zero-latency financial and everyday mathematical computations directly inside your web browser. Calculate mortgage and loan amortization schedules with monthly breakdown tables, compute accurate biological age down to days and seconds, determine body mass index (BMI) against WHO standards, and calculate precise intervals between calendar dates.',
@@ -84,10 +94,14 @@ const CATEGORY_EDITORIAL: Record<
     ],
     guideSlugs: [
       'loan-amortization-and-interest-calculation-guide',
+      'salary-tax-and-withholding-tax-calculation-cambodia',
       'understanding-buddhist-era-calendar',
     ],
   },
   developer: {
+    metaTitle: 'Developer Tools — JSON, UUID, Base64, JWT & URL',
+    metaDescription:
+      'Free client-side developer utilities: format and validate JSON, generate UUID v4, encode Base64, decode JWTs, and convert URLs, Unix timestamps, and colors — all without uploading your data.',
     aboutTitle: 'About Client-Side Developer Utilities',
     aboutText:
       'Built specifically for software engineers, systems administrators, and cybersecurity professionals, our Developer Tools handle daily engineering tasks with strict zero-knowledge privacy. Parse, format, and minify JSON payloads, generate cryptographically secure UUID v4 tokens, encode and decode Base64 and URL parameters, and inspect JWT claims without ever leaking intellectual property or credentials across the network.',
@@ -99,10 +113,9 @@ const CATEGORY_EDITORIAL: Record<
       'Zero network egress—your code and tokens never touch a server',
     ],
     guideSlugs: [
+      'khqr-and-bakong-payment-qr-specification-guide',
+      'khmer-unicode-typography-and-rendering-engine-guide',
       'client-side-privacy-guide-for-developer-tools',
-      'qr-code-technology-and-emv-standards-guide',
-      'digital-color-spaces-hex-rgb-hsl-guide',
-      'json-data-formatting-and-validation-guide',
     ],
   },
 };
@@ -152,8 +165,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100">
             {catInfo.name.en}
           </h1>
+          <p lang="km" className="text-base text-slate-700 dark:text-slate-300">
+            {catInfo.name.km}
+          </p>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
             {catInfo.description.en}
+          </p>
+          <p lang="km" className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            {catInfo.description.km}
           </p>
         </div>
       </div>
@@ -174,8 +193,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 id: tool.id,
                 slug: tool.slug,
                 category: tool.category,
-                name: tool.name.en,
-                shortDescription: tool.shortDescription.en,
+                name: tool.name,
+                shortDescription: tool.shortDescription,
                 iconName: tool.iconName,
                 popular: tool.popular,
                 tags: tool.tags,
@@ -192,6 +211,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           {editorial.aboutText}
+        </p>
+        <p lang="km" className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+          {editorial.aboutTextKm}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -235,6 +257,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                   </span>
                   <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                     {guide.title.en}
+                    <span lang="km" className="block font-medium text-slate-500">
+                      {guide.title.km}
+                    </span>
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
                     {guide.summary.en}

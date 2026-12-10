@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { SITE_URL, CONTACT_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | KhmerTools 🇰🇭',
+  title: 'Privacy Policy',
   description: 'Learn how KhmerTools protects your privacy with 100% in-browser processing and transparent cookie policies.',
   alternates: {
     canonical: '/privacy',
@@ -41,6 +41,10 @@ export default function PrivacyPage() {
         </div>
 
         <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p lang="km" className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            សង្ខេបជាភាសាខ្មែរ៖ KhmerTools ដំណើរការទាំងស្រុងនៅក្នុងកម្មវិធីរុករករបស់អ្នក។ យើងមិនរក្សាទុក មិនកត់ត្រា និងមិនផ្ញើលេខ អត្ថបទ ឬទិន្នន័យផ្ទាល់ខ្លួនដែលអ្នកបញ្ចូលទៅម៉ាស៊ីនមេឡើយ។
+          </p>
+
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
             1. Client-Side Data Processing
           </h2>

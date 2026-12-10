@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'KhmerTools 🇰🇭 | Free Online Utilities for Cambodia & Developers';
+export const alt = 'KhmerTools 🇰🇭 | Khmer numerals, Buddhist Era dates & Cambodian writing tools';
 export const size = {
   width: 1200,
   height: 630,
@@ -56,7 +56,7 @@ export default async function Image() {
           }}
         >
           <span>🇰🇭</span>
-          <span>Free Online Utilities Platform</span>
+          <span>Khmer Tools & Cambodian Reference</span>
         </div>
 
         {/* Title */}
@@ -86,7 +86,7 @@ export default async function Image() {
             marginBottom: '36px',
           }}
         >
-          Free, Fast & 100% Client-Side Online Utilities for Cambodians & Developers
+          Riel amounts in Khmer words, Buddhist Era dates & Khmer Unicode tools for Cambodia
         </div>
 
         {/* Feature Pills */}
@@ -99,12 +99,12 @@ export default async function Image() {
           }}
         >
           {[
-            'QR Code Generator',
-            'Color Converter',
-            'Khmer Number Converter',
-            'Buddhist Era Date',
-            'Loan & Age Calculator',
-            'JSON Formatter',
+            'Khmer Numerals & Riel',
+            'Buddhist Era Dates',
+            'Khmer ZWSP Cleanup',
+            'Khmer Unicode Sorter',
+            'Loan & Tax Calculators',
+            'KHQR Guides',
           ].map((tag) => (
             <div
               key={tag}

@@ -8,21 +8,27 @@ import { ToolIcon } from './ToolIcon';
 import { Search, X, CornerDownLeft, Sparkles } from 'lucide-react';
 
 export function SearchModal() {
-  const { isSearchOpen, setIsSearchOpen, locale, t } = useApp();
+  const { isSearchOpen } = useApp();
+
+  if (!isSearchOpen) return null;
+
+  // A fresh dialog is mounted on every open, which resets the query and selection.
+  return <SearchDialog />;
+}
+
+function SearchDialog() {
+  const { setIsSearchOpen, locale, t } = useApp();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (isSearchOpen) {
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 50);
-      setQuery('');
-      setSelectedIndex(0);
-    }
-  }, [isSearchOpen]);
+    const timer = window.setTimeout(() => {
+      inputRef.current?.focus();
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Filter tools based on query
   const filteredTools: ToolMeta[] = query.trim()
@@ -60,8 +66,6 @@ export function SearchModal() {
       }
     }
   };
-
-  if (!isSearchOpen) return null;
 
   return (
     <div

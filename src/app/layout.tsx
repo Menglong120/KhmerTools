@@ -33,17 +33,14 @@ export const metadata: Metadata = {
   keywords: [
     'Khmer tools',
     'Khmer number converter',
-    'Cambodia developer tools',
-    'Khmer language utilities',
-    'Khmer script converter',
-    'Cambodian online calculators',
-    'JSON formatter',
-    'UUID generator',
+    'Khmer numerals',
     'Buddhist Era converter',
-    'Cambodia tools',
-    'Riel converter',
-    'QR code generator',
-    'Color converter',
+    'Khmer Unicode fixer',
+    'zero-width space remover',
+    'Cambodian Riel converter',
+    'Khmer date converter',
+    'Cambodia calculators',
+    'Khmer text tools',
   ],
   authors: [{ name: 'KhmerTools Community' }],
   creator: 'KhmerTools',
@@ -96,7 +93,7 @@ export default function RootLayout({
 
   return (
     <html
-      lang="en"
+      lang="km"
       className={`${kantumruy.variable} ${inter.variable} antialiased`}
       suppressHydrationWarning
     >

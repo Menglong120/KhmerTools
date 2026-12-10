@@ -79,7 +79,7 @@ export function Navbar() {
                 KhmerTools
               </span>
               <span className="text-[10px] -mt-1 font-medium text-slate-500 dark:text-slate-400 hidden sm:block">
-                {locale === 'km' ? 'ឧបករណ៍អនឡាញឥតគិតថ្លៃ' : 'Free Online Utilities'}
+                {locale === 'km' ? 'ឧបករណ៍ខ្មែរ និងឯកសារយោង' : 'Khmer tools & reference'}
               </span>
             </div>
           </Link>
@@ -133,9 +133,9 @@ export function Navbar() {
               <div
                 role="menu"
                 aria-label="All Tools Dropdown"
-                className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-[700px] lg:w-[840px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-2xl p-5 z-50 animate-in fade-in-0 zoom-in-95 duration-150"
+                className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-[560px] lg:w-[660px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-2xl p-5 z-50 animate-in fade-in-0 zoom-in-95 duration-150"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {/* Column 1: Khmer Tools */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
@@ -182,91 +182,56 @@ export function Navbar() {
                     </Link>
                   </div>
 
-                  {/* Column 2: Calculators */}
+                  {/* Column 2: Additional tool collections (kept out of the main nav) */}
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                    <div className="flex items-center gap-1.5 pb-2 border-b border-slate-100 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                      <Wrench className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                      <span>{locale === 'km' ? 'ឧបករណ៍ប្រើប្រាស់ប្រចាំថ្ងៃ' : 'Everyday utilities'}</span>
+                    </div>
+
+                    <div className="space-y-2">
                       <Link
                         href="/category/calculator"
                         onClick={closeMenus}
-                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400"
+                        className="flex items-center gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400/80 dark:hover:border-emerald-500/60 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors group"
                       >
-                        <Calculator className="w-4 h-4 text-emerald-500" />
-                        <span>{CATEGORIES.calculator.name[locale]}</span>
+                        <div className="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                          <Calculator className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+                            {CATEGORIES.calculator.name[locale]}
+                          </div>
+                          <div className="text-[10px] text-slate-400 dark:text-slate-500">
+                            {locale === 'km' ? `${calcTools.length} ឧបករណ៍` : `${calcTools.length} tools`}
+                          </div>
+                        </div>
                       </Link>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold font-mono">
-                        {calcTools.length}
-                      </span>
-                    </div>
-                    <div className="space-y-1">
-                      {calcTools.map((tool) => (
-                        <Link
-                          key={tool.id}
-                          href={`/tools/${tool.slug}`}
-                          onClick={closeMenus}
-                          className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/70 group transition-colors"
-                        >
-                          <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                            <ToolIcon name={tool.iconName} className="w-3.5 h-3.5" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 truncate">
-                              {tool.name[locale]}
-                            </div>
-                            <div className="text-[10px] text-slate-400 dark:text-slate-500 truncate">
-                              {tool.shortDescription[locale]}
-                            </div>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                    <Link
-                      href="/category/calculator"
-                      onClick={closeMenus}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline pt-1"
-                    >
-                      <span>{locale === 'km' ? 'មើលទាំងអស់ →' : 'View all calculators →'}</span>
-                    </Link>
-                  </div>
 
-                  {/* Column 3: Developer Tools */}
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
                       <Link
                         href="/category/developer"
                         onClick={closeMenus}
-                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400"
+                        className="flex items-center gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 hover:border-blue-400/80 dark:hover:border-blue-500/60 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors group"
                       >
-                        <Code2 className="w-4 h-4 text-blue-500" />
-                        <span>{CATEGORIES.developer.name[locale]}</span>
-                      </Link>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold font-mono">
-                        {devTools.length}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 gap-1 max-h-[280px] overflow-y-auto pr-1">
-                      {devTools.map((tool) => (
-                        <Link
-                          key={tool.id}
-                          href={`/tools/${tool.slug}`}
-                          onClick={closeMenus}
-                          className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 group transition-colors"
-                        >
-                          <div className="w-6 h-6 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                            <ToolIcon name={tool.iconName} className="w-3 h-3" />
+                        <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                          <Code2 className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                            {CATEGORIES.developer.name[locale]}
                           </div>
-                          <span className="text-xs font-medium text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">
-                            {tool.name[locale]}
-                          </span>
-                        </Link>
-                      ))}
+                          <div className="text-[10px] text-slate-400 dark:text-slate-500">
+                            {locale === 'km' ? `${devTools.length} ឧបករណ៍` : `${devTools.length} tools`}
+                          </div>
+                        </div>
+                      </Link>
                     </div>
-                    <Link
-                      href="/category/developer"
-                      onClick={closeMenus}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline pt-1"
-                    >
-                      <span>{locale === 'km' ? 'មើលទាំងអស់ →' : 'View all developer tools →'}</span>
-                    </Link>
+
+                    <p className="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed pt-1">
+                      {locale === 'km'
+                        ? 'ឧបករណ៍ទាំងនេះជាជំនួយបន្ថែម។ ឧបករណ៍ខ្មែរ និងឯកសារណែនាំគឺជាចំណុចស្នូលនៃគេហទំព័រនេះ។'
+                        : 'Plain browser helpers. The Khmer tools and the reference guides are what this site is built around.'}
+                    </p>
                   </div>
                 </div>
 
@@ -276,8 +241,8 @@ export function Navbar() {
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span>
                       {locale === 'km'
-                        ? 'ឧបករណ៍ទាំងអស់ ១៨ ដំណើរការផ្ទាល់ក្នុង Browser ឥតគិតថ្លៃ'
-                        : 'All 18 utilities run 100% client-side & private'}
+                        ? 'ឧបករណ៍ខ្មែរ និងឯកសារណែនាំ ដំណើរការផ្ទាល់ក្នុង Browser។ គ្មានអ្វីត្រូវបានផ្ទុកឡើងឡើយ។'
+                        : 'Khmer tools and reference guides, all running in your browser. Nothing is uploaded.'}
                     </span>
                   </div>
                   <button
@@ -388,6 +353,9 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             className="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -397,7 +365,10 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-3">
+        <div
+          id="mobile-navigation"
+          className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-3"
+        >
           <div className="grid grid-cols-1 gap-2">
             <Link
               href="/"
@@ -434,6 +405,8 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileToolsExpanded(!mobileToolsExpanded)}
+              aria-expanded={mobileToolsExpanded}
+              aria-controls="mobile-all-tools"
               className="w-full flex items-center justify-between px-3 py-2 text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
@@ -451,7 +424,7 @@ export function Navbar() {
             </button>
 
             {mobileToolsExpanded && (
-              <div className="mt-2 space-y-4 pl-2 pr-1 max-h-[55vh] overflow-y-auto">
+              <div id="mobile-all-tools" className="mt-2 space-y-4 pl-2 pr-1 max-h-[55vh] overflow-y-auto">
                 {/* Khmer Tools */}
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 px-2">
@@ -472,43 +445,28 @@ export function Navbar() {
                   </div>
                 </div>
 
-                {/* Calculators */}
+                {/* Everyday utilities (linked as collections, not enumerated in the nav) */}
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 px-2">
-                    {CATEGORIES.calculator.name[locale]}
+                    {locale === 'km' ? 'ឧបករណ៍ប្រើប្រាស់ប្រចាំថ្ងៃ' : 'Everyday utilities'}
                   </div>
                   <div className="grid grid-cols-1 gap-1">
-                    {calcTools.map((tool) => (
-                      <Link
-                        key={tool.id}
-                        href={`/tools/${tool.slug}`}
-                        onClick={closeMenus}
-                        className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
-                      >
-                        <ToolIcon name={tool.iconName} className="w-3.5 h-3.5 text-emerald-500" />
-                        <span>{tool.name[locale]}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Developer Tools */}
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 px-2">
-                    {CATEGORIES.developer.name[locale]}
-                  </div>
-                  <div className="grid grid-cols-1 gap-1">
-                    {devTools.map((tool) => (
-                      <Link
-                        key={tool.id}
-                        href={`/tools/${tool.slug}`}
-                        onClick={closeMenus}
-                        className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
-                      >
-                        <ToolIcon name={tool.iconName} className="w-3.5 h-3.5 text-blue-500" />
-                        <span>{tool.name[locale]}</span>
-                      </Link>
-                    ))}
+                    <Link
+                      href="/category/calculator"
+                      onClick={closeMenus}
+                      className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      <Calculator className="w-3.5 h-3.5 text-emerald-500" />
+                      <span>{CATEGORIES.calculator.name[locale]} ({calcTools.length})</span>
+                    </Link>
+                    <Link
+                      href="/category/developer"
+                      onClick={closeMenus}
+                      className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      <Code2 className="w-3.5 h-3.5 text-blue-500" />
+                      <span>{CATEGORIES.developer.name[locale]} ({devTools.length})</span>
+                    </Link>
                   </div>
                 </div>
               </div>

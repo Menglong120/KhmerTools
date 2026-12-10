@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { SITE_URL, CONTACT_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | KhmerTools 🇰🇭',
+  title: 'Terms of Service',
   description: 'Terms and conditions for utilizing the free online tools on KhmerTools.',
   alternates: {
     canonical: '/terms',
@@ -30,6 +30,10 @@ export default function TermsPage() {
 
         <p className="text-xs text-slate-400">
           Last updated: December 2026
+        </p>
+
+        <p lang="km" className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          សង្ខេបជាភាសាខ្មែរ៖ ឧបករណ៍ទាំងអស់នៅលើ KhmerTools អាចប្រើប្រាស់ដោយសេរី ទាំងគោលបំណងផ្ទាល់ខ្លួន ការសិក្សា និងពាណិជ្ជកម្ម។ លទ្ធផលត្រូវបានគណនានៅក្នុងកម្មវិធីរុករករបស់អ្នក ហើយផ្តល់ជូន &quot;តាមស្ថានភាពជាក់ស្តែង&quot; ដោយគ្មានការធានា។ សូមផ្ទៀងផ្ទាត់តម្លៃសំខាន់ៗ (ឧ. ប្រាក់កម្ចី ពន្ធ កាលបរិច្ឆេទ) ជាមួយប្រភពផ្លូវការមុននឹងសម្រេចចិត្ត។
         </p>
 
         <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">

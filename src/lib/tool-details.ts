@@ -29,12 +29,12 @@ export interface ToolEditorial {
 export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
   'khmer-number-converter': {
     overview: {
-      en: 'The Khmer Number Converter transforms modern Western Arabic digits (0–9) into genuine Khmer numerals (០–៩) and spells out numbers into formal Khmer grammatical words. Khmer numerals originated over 1,300 years ago, as documented in early pre-Angkorian epigraphic steles such as K. 127 from Kratié, which contains the world\'s oldest recorded zero glyph. Today, writing out amounts in full Khmer words is a strict regulatory requirement in Cambodian banking, official invoice generation, and real estate contracts.',
-      km: 'ឧបករណ៍បម្លែងលេខខ្មែរជួយបម្លែងលេខអារ៉ាប់ (0–9) ទៅជាលេខខ្មែរ (០–៩) និងសរសេរជាអក្សរពាក្យខ្មែរផ្លូវការ។ លេខខ្មែរមានប្រវត្តិសាស្ត្រជាង ១,៣០០ ឆ្នាំ ដោយសិលាចារឹក K. 127 នៅខេត្តក្រចេះ បានបង្ហាញពីតួលេខសូន្យដំបូងគេបង្អស់លើពិភពលោក។ បច្ចុប្បន្ន ការសរសេរចំនួនទឹកប្រាក់ជាអក្សរខ្មែរ គឺជាលក្ខខណ្ឌតម្រូវយ៉ាងម៉ឺងម៉ាត់ក្នុងប្រព័ន្ធធនាគារ និងកិច្ចសន្យាផ្លូវការ។',
+      en: 'The Khmer Number Converter transforms modern Western Arabic digits (0–9) into Khmer numerals (០–៩) and spells out numbers as Khmer words. The Khmer numeral system is an ancient decimal system that has been in use for many centuries. Writing amounts in words alongside the numerals is a common practice on Cambodian invoices, cheques, and contracts, where it helps prevent the figures from being altered.',
+      km: 'ឧបករណ៍បម្លែងលេខខ្មែរជួយបម្លែងលេខអារ៉ាប់ (0–9) ទៅជាលេខខ្មែរ (០–៩) និងសរសេរលេខជាពាក្យខ្មែរ។ ប្រព័ន្ធលេខខ្មែរជាប្រព័ន្ធលេខទសភាគដ៏ចំណាស់មួយ ដែលប្រើប្រាស់ជាច្រើនសតវត្សរ៍មកហើយ។ ការសរសេរចំនួនទឹកប្រាក់ជាអក្សរគួបផ្សំនឹងតួលេខ ជាការអនុវត្តទូទៅលើវិក្កយបត្រ មូលប្បទានប័ត្រ និងកិច្ចសន្យានៅកម្ពុជា ដែលជួយការពារការកែសម្រួលតួលេខ។',
     },
     howItWorks: {
-      en: 'The conversion algorithm parses numeric input into integer and fractional parts. For numeral conversion, each digit is directly substituted with its corresponding Unicode code point in the Khmer range (U+17E0 to U+17E9). For word generation, the algorithm breaks the integer into historical Cambodian linguistic groups—Dop (10), Roy (100), Poan (1,000), Meun (10,000), Saen (100,000), and Lean (1,000,000)—recursively combining biquinary prefixes to form grammatically sound sentences adhering to the Chuon Nath Khmer dictionary standard.',
-      km: 'ក្បួនដោះស្រាយដំណើរការដោយបំបែកលេខជាផ្នែកគត់ និងទសភាគ។ ការបម្លែងជាលេខខ្មែរធ្វើឡើងតាមរយៈលេខកូដយូនីកូដ (U+17E0 ដល់ U+17E9)។ ចំណែកការបង្កើតជាពាក្យ គឺបំបែកតាមខ្ទង់ខ្មែរ (ដប់, រយ, ពាន់, ម៉ឺន, សែន, លាន) ស្របតាមក្បួនវេយ្យាករណ៍នៃវចនានុក្រមសម្តេចព្រះសង្ឃរាជ ជួន ណាត។',
+      en: 'The conversion algorithm parses numeric input into integer and fractional parts. For numeral conversion, each digit is substituted with its corresponding Unicode code point in the Khmer digit range (U+17E0 to U+17E9). For word generation, the algorithm works through Khmer place-value groups—Dop (10), Roy (100), Poan (1,000), Meun (10,000), Saen (100,000), and Lean (1,000,000)—and combines them to spell out the number as Khmer words.',
+      km: 'ក្បួនដោះស្រាយដំណើរការដោយបំបែកលេខជាផ្នែកគត់ និងទសភាគ។ ការបម្លែងជាលេខខ្មែរធ្វើឡើងតាមរយៈលេខកូដយូនីកូដ (U+17E0 ដល់ U+17E9)។ ចំណែកការបង្កើតជាពាក្យ គឺបំបែកតាមខ្ទង់ខ្មែរ (ដប់, រយ, ពាន់, ម៉ឺន, សែន, លាន) ដើម្បីសរសេរលេខជាពាក្យខ្មែរ។',
     },
     features: [
       {
@@ -42,8 +42,8 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
         desc: { en: 'Accurate instant transformation between Arabic and authentic Khmer glyphs.', km: 'បម្លែងភ្លាមៗរវាងលេខអារ៉ាប់ និងលេខខ្មែរយូនីកូដត្រឹមត្រូវ។' },
       },
       {
-        title: { en: 'Spelled-Out Words (Chuon Nath Standard)', km: 'សរសេរជាពាក្យតាមវចនានុក្រម' },
-        desc: { en: 'Converts any number into complete Khmer written words for contracts and banking.', km: 'សរសេរចំនួនជាអក្សរខ្មែរពេញលេញសម្រាប់កិច្ចសន្យា និងធនាគារ។' },
+        title: { en: 'Spelled-Out Words', km: 'សរសេរជាពាក្យខ្មែរ' },
+        desc: { en: 'Converts a number into Khmer written words for invoices, contracts, and cheques.', km: 'សរសេរចំនួនជាអក្សរខ្មែរសម្រាប់វិក្កយបត្រ កិច្ចសន្យា និងមូលប្បទានប័ត្រ។' },
       },
       {
         title: { en: 'Cambodian Riel & USD Formatting', km: 'ទម្រង់ប្រាក់រៀល និងដុល្លារ' },
@@ -51,13 +51,13 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
       },
       {
         title: { en: 'Large Scale Numbers Support', km: 'គាំទ្រលេខខ្ទង់លាន និងកោដិ' },
-        desc: { en: 'Seamlessly processes figures into millions, billions, and trillions without overflow.', km: 'ដំណើរការលេខរហូតដល់ខ្ទង់លាន ប៊ីលាន និងទ្រីលានដោយគ្មានកំហុស។' },
+        desc: { en: 'Handles figures into the millions, billions, and trillions.', km: 'ដំណើរការលេខរហូតដល់ខ្ទង់លាន ប៊ីលាន និងទ្រីលាន។' },
       },
     ],
     useCases: [
       {
         title: { en: 'Banking & Financial Cheque Writing', km: 'ការសរសេរមូលប្បទានប័ត្រធនាគារ' },
-        desc: { en: 'Accountants and business owners verify written Khmer words on bank checks to avoid rejection by Cambodian commercial banks.', km: 'គណនេយ្យករ និងម្ចាស់អាជីវកម្មផ្ទៀងផ្ទាត់ពាក្យខ្មែរលើ Cheque ដើម្បីជៀសវាងការបដិសេធពីធនាគារ។' },
+        desc: { en: 'Accountants and business owners write out Khmer words on bank cheques so the amount is clear and hard to alter.', km: 'គណនេយ្យករ និងម្ចាស់អាជីវកម្មសរសេរចំនួនទឹកប្រាក់ជាពាក្យខ្មែរលើ Cheque ដើម្បីឱ្យចំនួនច្បាស់លាស់ និងពិបាកកែបន្លំ។' },
       },
       {
         title: { en: 'Legal Contracts & Real Estate Agreements', km: 'កិច្ចសន្យាផ្លូវការ និងអចលនទ្រព្យ' },
@@ -69,18 +69,18 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
       },
     ],
     standards: {
-      en: 'Adheres to Unicode 15.0 Khmer Block (U+1780–U+17FF) and National Bank of Cambodia (NBC) regulatory guidelines for formal financial documentation.',
-      km: 'អនុលោមតាមស្ដង់ដារយូនីកូដ Khmer Block (U+1780–U+17FF) និងគោលការណ៍ណែនាំរបស់ធនាគារជាតិនៃកម្ពុជា។',
+      en: 'Uses the Unicode Khmer block range (U+1780–U+17FF) for numerals and letters. For legal or financial documents, confirm the exact wording the receiving bank or institution requires.',
+      km: 'ប្រើប្រាស់តួអក្សរក្នុងតំបន់យូនីកូដខ្មែរ (U+1780–U+17FF)។ សម្រាប់ឯកសារផ្លូវច្បាប់ ឬហិរញ្ញវត្ថុ គួរផ្ទៀងផ្ទាត់ទម្រង់ជាមួយធនាគារ ឬស្ថាប័នទទួល។',
     },
     extraFaqs: [
       {
         question: {
-          en: 'Why is it mandatory to spell out numbers in words on Cambodian invoices?',
-          km: 'ហេតុអ្វីបានជាត្រូវសរសេរចំនួនទឹកប្រាក់ជាពាក្យលើវិក្កយបត្រនៅកម្ពុជា?',
+          en: 'Why do invoices often spell out amounts in words?',
+          km: 'ហេតុអ្វីបានជាវិក្កយបត្រច្រើនតែសរសេរចំនួនទឹកប្រាក់ជាពាក្យ?',
         },
         answer: {
-          en: 'Under Cambodian commercial and tax law, spelling out invoice totals prevents accidental typos and intentional numeral tampering, ensuring the legal enforceability of the invoice.',
-          km: 'យោងតាមច្បាប់ពាណិជ្ជកម្ម និងពន្ធដារ ការសរសេរចំនួនទឹកប្រាក់ជាពាក្យជួយការពារការភាន់ច្រឡំ ឬការកែបន្លំតួលេខ និងធានាសុពលភាពផ្លូវច្បាប់។',
+          en: 'Writing the amount in words alongside the numeral is a common safeguard. If the two disagree, the written words are usually treated as the reference, which makes accidental edits and deliberate tampering easier to spot.',
+          km: 'ការសរសេរចំនួនទឹកប្រាក់ជាពាក្យគួបផ្សំនឹងតួលេខ ជាវិធានការការពារមួយ។ បើពាក្យ និងតួលេខមិនត្រូវគ្នា ជាទូទៅគេយកអក្សរជាពាក្យជាគោល ដែលធ្វើឱ្យកំហុស ឬការកែបន្លំច្បាស់សង្កេតឃើញ។',
         },
       },
       {
@@ -89,8 +89,8 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
           km: 'តើឧបករណ៍នេះគាំទ្រលេខអវិជ្ជមាន និងលេខទសភាគដែរឬទេ?',
         },
         answer: {
-          en: 'Yes, negative numbers are prefixed with the Khmer term "ដក" (dok / minus) and decimal values are articulated as "ក្បៀស" (kbieng / comma) or broken into cents.',
-          km: 'បាទ/ចាស! លេខអវិជ្ជមានត្រូវបានបន្ថែមពាក្យ "ដក" ហើយលេខទសភាគត្រូវបានអានថា "ក្បៀស" ឬគិតជាកាក់/សេន។',
+          en: 'Yes, negative numbers are prefixed with the Khmer term "ដក" (dok / minus) and decimals are read digit by digit after the word "ចុច" (point).',
+          km: 'បាទ/ចាស! លេខអវិជ្ជមានគឺបន្ថែមពាក្យ "ដក" នៅខាងមុខ ហើយលេខទសភាគអានម្តងមួយតួ បន្ទាប់ពីពាក្យ "ចុច"។',
         },
       },
     ],
@@ -114,10 +114,6 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
       {
         title: { en: 'ZWSP Detector & Cleaner', km: 'ស្វែងរក និងលុបចន្លោះ ZWSP' },
         desc: { en: 'Highlights invisible Zero-Width Spaces (U+200B) and cleans them instantly.', km: 'បង្ហាញ និងលុបចន្លោះមើលមិនឃើញ (U+200B) ដែលបង្កបញ្ហាពេលស្វែងរក។' },
-      },
-      {
-        title: { en: 'Reading Time & Metric Estimator', km: 'ប៉ាន់ស្មានរយៈពេលអាន' },
-        desc: { en: 'Calculates word count, sentence density, and estimated reading duration.', km: 'គណនាចំនួនពាក្យ ដង់ស៊ីតេប្រយោគ និងរយៈពេលអានជាមធ្យម។' },
       },
       {
         title: { en: 'Multi-Format Text Cleaning', km: 'សម្អាតទម្រង់អត្ថបទ' },
@@ -154,7 +150,7 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
         },
       },
     ],
-    relatedGuideSlug: 'cambodian-riel-currency-and-number-system',
+    relatedGuideSlug: 'khmer-unicode-typography-and-rendering-engine-guide',
   },
 
   'khmer-date-converter': {
@@ -209,8 +205,8 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
           km: 'ហេតុអ្វីបានជាពុទ្ធសករាជមានគម្លាត ៥៤៣ ឬ ៥៤៤ ឆ្នាំ?',
         },
         answer: {
-          en: 'The Buddhist Era commemorates the passing of Gautama Buddha in 543 BCE. Because the Khmer calendar year rolls over during the Visak Bochea full moon in May, the offset changes depending on whether the date is before or after May.',
-          km: 'ពុទ្ធសករាជរាប់ចាប់ពីឆ្នាំបរិនិព្វាននៃព្រះសម្មាសម្ពុទ្ធ (៥៤៣ មុន គ.ស.)។ ដោយសារឆ្នាំពុទ្ធសករាជផ្លាស់ប្តូរនៅថ្ងៃពេញបូណ៌មីខែពិសាខ (ខែឧសភា) គម្លាតគណនាអាចប្រែប្រួល ៥៤៣ ឬ ៥៤៤ ឆ្នាំ។',
+          en: 'The Buddhist Era commemorates the passing of Gautama Buddha in 543 BCE. Because the Khmer calendar year rolls over on the day after the Visak Bochea full moon (a moveable date in late April or May), the offset is +543 through Visak Bochea itself and +544 from the following day.',
+          km: 'ពុទ្ធសករាជរាប់ចាប់ពីឆ្នាំបរិនិព្វាននៃព្រះសម្មាសម្ពុទ្ធ (៥៤៣ មុន គ.ស.)។ ដោយសារឆ្នាំពុទ្ធសករាជផ្លាស់ប្តូរនៅថ្ងៃបន្ទាប់ពីពេញបូណ៌មីខែពិសាខ គម្លាតគឺ ៥៤៣ ឆ្នាំរហូតដល់ថ្ងៃវិសាខបូជា និង ៥៤៤ ឆ្នាំចាប់ពីថ្ងៃបន្ទាប់។',
         },
       },
     ],
@@ -399,29 +395,29 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
 
   'khmer-unicode-sorter': {
     overview: {
-      en: 'The Khmer Unicode Sorter & Fixer is a specialized text normalization tool that resolves one of the most persistent issues in Khmer digital publishing: incorrect Unicode codepoint ordering within syllable clusters. Khmer script is an Abugida — each consonant carries an inherent vowel, and diacritics, subscript consonants (Coeng, U+17D2), and vowel signs must appear in a precise Unicode sequence. When text is typed on legacy NiDA or Limon keyboard layouts, exported from PDF documents, or copied from poorly encoded websites, the codepoint order frequently deviates from the Unicode 3.0 specification for Khmer (U+1780–U+17FF). This produces visible symptoms: floating dotted circles (◌, U+25CC), displaced vowel glyphs, subscripts appearing above baseline, or outright character substitution errors in font rendering engines.',
-      km: 'ឧបករណ៍ជួសជុល Unicode ខ្មែរ ដោះស្រាយបញ្ហាលំដាប់ Codepoint ខ្មែរដែលកើតចេញពីក្តារចុចចាស់ ឬការស្រង់ចេញពី PDF ឱ្យស្ថិតក្នុងស្ដង់ដារ Unicode 3.0 Khmer Block (U+1780–U+17FF)។',
+      en: 'The Khmer Unicode Sorter & Fixer cleans up common problems in Khmer digital text. Khmer script is an abugida: each consonant carries an inherent vowel, and vowel signs, subscript consonants (Coeng, U+17D2), and diacritics are expected to follow the base consonant in a defined Unicode order. Text pasted from old keyboard layouts, PDF exports, or poorly encoded websites can end up with characters in an unexpected order or with hidden Zero-Width Spaces. This tool tidies those inputs using a small, predictable set of rules rather than a full text-shaping engine.',
+      km: 'ឧបករណ៍ជួសជុល Unicode ខ្មែរ ជួយសម្អាតបញ្ហាទូទៅនៃអត្ថបទឌីជីថលខ្មែរ។ អក្សរខ្មែរជាអក្សរអាប៊ូគីដា៖ ព្យញ្ជនៈមានស្រៈភ្ជាប់ស្រាប់ ហើយស្រៈ ជើង (Coeng U+17D2) និងវណ្ណយុត្តិ គួរនៅបន្ទាប់ពីព្យញ្ជនៈដើមតាមលំដាប់យូនីកូដកំណត់។ អត្ថបទដែលចម្លងពីក្តារចុចចាស់ PDF ឬគេហទំព័រ អាចមានលំដាប់តួអក្សរខុស ឬមានចន្លោះមើលមិនឃើញ (ZWSP) លាក់កំបាំង។ ឧបករណ៍នេះសម្អាតដោយច្បាប់សាមញ្ញ និងអាចទស្សន៍ទាយបាន ជាជាងម៉ាស៊ីនរៀបចំអក្សរពេញលេញ។',
     },
     howItWorks: {
-      en: 'The normalizer applies a rule-based Unicode reordering algorithm modeled on the ICU (International Components for Unicode) Khmer break iterator logic. It identifies syllable boundaries by detecting base consonants (U+1780–U+17A2), then reorders any misplaced dependent vowels (U+17B6–U+17C5), subscript markers (Coeng U+17D2), diacritical marks (U+17C6–U+17D1), and independent vowels (U+17A3–U+17B3) into their canonical positions. The result is a clean NFC-normalized Unicode string that renders identically across Chrome, Firefox, Safari, and all major Khmer-aware font engines including Noto Khmer and Khmer OS.',
-      km: 'ក្បួនដោះស្រាយប្រើច្បាប់តម្រៀបតាមលំដាប់ Unicode ICU Khmer ដើម្បីរកព្យញ្ជនៈដើម (U+1780–U+17A2) ហើយតម្រៀបស្រៈ (U+17B6–U+17C5) ជើង (U+17D2) និងសញ្ញាវណ្ណយុត្តិ (U+17C6–U+17D1) ត្រឡប់ទៅតាមទីតាំងស្ដង់ដាររបស់ពួកវា។',
+      en: 'The tool first applies Unicode Normalization Form C (NFC), then a short list of targeted clean-up rules. It moves a dependent-vowel sequence that appears before a Coeng (subscript) marker back to its expected position (from consonant + vowel + coeng + consonant to consonant + coeng + consonant + vowel), collapses runs of repeated Zero-Width Spaces (U+200B) into a single one, and removes a stray space that appears immediately before certain Khmer punctuation marks. Because the rules are deliberately limited, the tool handles common copy-paste and legacy-export problems but does not fully re-shape every possible Khmer cluster.',
+      km: 'ឧបករណ៍នេះចាប់ផ្ដើមដោយអនុវត្ត Unicode Normalization Form C (NFC) បន្ទាប់មកអនុវត្តច្បាប់សម្អាតមួយចំនួនតូច។ វាតម្រៀបស្រៈដែលស្ថិតនៅមុនជើង (Coeng U+17D2) ត្រឡប់ទៅទីតាំងត្រឹមត្រូវវិញ បង្រួមចន្លោះ ZWSP (U+200B) ដែលដដែលៗ និងលុបដកឃ្លាដែលលើសនៅមុនសញ្ញាវណ្ណយុត្តិមួយចំនួន។ ដោយសារច្បាប់មានកំណត់ ឧបករណ៍នេះដោះស្រាយបញ្ហាចម្លងភ្ជាប់ទូទៅ តែមិនរៀបចំគ្រប់ក្រុមអក្សរខ្មែរទាំងអស់ឡើយ។',
     },
     features: [
       {
-        title: { en: 'Dotted Circle (◌) Eliminator', km: 'លុបរង្វង់ចុចៗ (◌) ចេញ' },
-        desc: { en: 'Automatically detects and corrects syllable clusters that trigger the ◌ placeholder glyph in Unicode-compliant renderers.', km: 'ត្រួតពិនិត្យ និងកែតម្រូវលំដាប់ Unicode ដែលបង្ហាញ ◌ ដោយស្វ័យប្រវត្តិ។' },
+        title: { en: 'Coeng & Vowel Order Fix', km: 'កែលំដាប់ជើង និងស្រៈ' },
+        desc: { en: 'Finds the consonant + vowel + coeng + consonant pattern and moves the Coeng before the vowel.', km: 'រកឃើញលំដាប់ ព្យញ្ជនៈ + ស្រៈ + ជើង + ព្យញ្ជនៈ ហើយតម្រៀបជើងទៅមុនស្រៈវិញ។' },
       },
       {
-        title: { en: 'PDF & Legacy Keyboard Fix', km: 'ជួសជុលអក្សរពី PDF និងក្តារចុចចាស់' },
-        desc: { en: 'Repairs text exported from Khmer PDF documents or typed on NiDA/Limon legacy keyboard layouts.', km: 'ជួយឱ្យអក្សរពី PDF ឬក្តារចុច NiDA/Limon ត្រូវបានតម្រៀបឡើងវិញឱ្យត្រឹមត្រូវ។' },
+        title: { en: 'PDF & Legacy Keyboard Clean-Up', km: 'សម្អាតអក្សរពី PDF និងក្តារចុចចាស់' },
+        desc: { en: 'Cleans up text copied from Khmer PDF documents or typed on legacy NiDA/Limon keyboard layouts.', km: 'សម្អាតអក្សរដែលចម្លងពី PDF ខ្មែរ ឬវាយដោយក្តារចុច NiDA/Limon ចាស់។' },
       },
       {
-        title: { en: 'Cross-Browser Font Compatibility', km: 'ប្រើបានគ្រប់ Browser និងពុម្ពអក្សរ' },
-        desc: { en: 'Output renders consistently on Chrome, Firefox, Safari, and Khmer OS/Noto fonts without substitution errors.', km: 'លទ្ធផលបង្ហាញបានត្រឹមត្រូវក្នុង Browser និងពុម្ពអក្សរខ្មែរគ្រប់ប្រភេទ។' },
+        title: { en: 'Repeated ZWSP Collapse', km: 'បង្រួម ZWSP ដដែលៗ' },
+        desc: { en: 'Collapses runs of repeated Zero-Width Spaces (U+200B) into a single character.', km: 'បង្រួមចន្លោះ ZWSP (U+200B) ដែលដដែលៗ ឱ្យនៅតែមួយតួ។' },
       },
       {
         title: { en: 'NFC Unicode Normalization', km: 'ធ្វើ Normalization ទម្រង់ NFC' },
-        desc: { en: 'Outputs NFC-normalized Khmer text conforming to Unicode Normalization Form C for maximum interoperability.', km: 'ផលិតអក្សរខ្មែរជាទម្រង់ NFC ស្ដង់ដារ Unicode សម្រាប់ការប្រើប្រាស់ប្រកបដោយប្រសិទ្ធភាព។' },
+        desc: { en: 'Applies Unicode Normalization Form C (NFC) so the text uses one consistent encoding.', km: 'អនុវត្ត Unicode Normalization Form C (NFC) ដើម្បីឱ្យអត្ថបទប្រើការអ៊ិនកូដតែមួយស្មើ។' },
       },
     ],
     useCases: [
@@ -435,12 +431,12 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
       },
       {
         title: { en: 'Font Testing & Typography QA', km: 'ការសាកល្បងពុម្ពអក្សរ' },
-        desc: { en: 'Type designers test how their Khmer OpenType lookups (pref, blwf, pstf) respond to canonical Unicode sequences after normalization.', km: 'អ្នករចនាពុម្ពអក្សរប្រើប្រាស់ដើម្បីសាកល្បង OpenType Lookup ខ្មែរ (pref, blwf, pstf) ក្រោយតម្រៀប Unicode។' },
+        desc: { en: 'Type designers paste sample Khmer clusters to get a canonical, NFC-normalized sequence they can reuse in their own font tests.', km: 'អ្នករចនាពុម្ពអក្សរចម្លងក្រុមអក្សរខ្មែរគំរូ ដើម្បីទទួលបានលំដាប់ NFC ត្រឹមត្រូវសម្រាប់យកទៅសាកល្បងពុម្ពអក្សរ។' },
       },
     ],
     standards: {
-      en: 'Follows Unicode Standard 15.0 Khmer Block specification (U+1780–U+17FF), ICU Khmer break iterator rules, and Unicode Normalization Form C (NFC) as defined by Unicode Technical Report #15.',
-      km: 'អនុលោមតាមស្ដង់ដារ Unicode 15.0 Khmer Block (U+1780–U+17FF) ច្បាប់ ICU Khmer Break Iterator និង Unicode Normalization Form C (NFC)។',
+      en: 'Works within the Unicode Khmer block (U+1780–U+17FF) and applies Unicode Normalization Form C (NFC). It does not implement the full ICU Khmer collation or break-iterator rules.',
+      km: 'ធ្វើការក្នុងតំបន់យូនីកូដខ្មែរ (U+1780–U+17FF) និងអនុវត្ត Unicode Normalization Form C (NFC)។ ឧបករណ៍នេះមិនអនុវត្តច្បាប់ ICU Khmer ពេញលេញឡើយ។',
     },
     extraFaqs: [
       {
@@ -449,8 +445,8 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
           km: 'តើឧបករណ៍នេះនឹងផ្លាស់ប្ដូរអត្ថន័យអក្សរខ្មែររបស់ខ្ញុំដែរឬទេ?',
         },
         answer: {
-          en: 'No. The tool only reorders the underlying Unicode codepoints into their canonical sequence. The visible glyphs and meaning remain identical — only the broken rendering artifacts (◌) are eliminated.',
-          km: 'ទេ! ឧបករណ៍នេះគ្រាន់តែតម្រៀប Codepoint Unicode ឡើងវិញតាមលំដាប់ស្ដង់ដារ។ គ្មានការប្រែប្រួលអត្ថន័យ ឬខ្លឹមសាររបស់អក្សរឡើយ។',
+          en: 'No. The tool does not translate or reword anything. It only normalizes character order and spacing at the Unicode level, so the visible letters and their meaning stay the same. It will not, however, fix every rendering problem — some font or system issues are outside its scope.',
+          km: 'ទេ! ឧបករណ៍នេះមិនបកប្រែ ឬប្ដូរពាក្យអ្វីឡើយ។ វាគ្រាន់តែធ្វើឱ្យលំដាប់តួអក្សរ និងចន្លោះមានលំដាប់ត្រឹមត្រូវក្នុងកម្រិតយូនីកូដ។ អក្សរដែលឃើញ និងអត្ថន័យ នៅដដែល។ ប៉ុន្តែវាមិនអាចកែបញ្ហាបង្ហាញអក្សរបានគ្រប់ករណីទេ។',
         },
       },
       {
@@ -459,12 +455,12 @@ export const TOOL_EDITORIALS: Record<string, ToolEditorial> = {
           km: 'ហេតុអ្វីបានជាអក្សរខ្មែរបង្ហាញរង្វង់ចុចៗ (◌) នៅលើឧបករណ៍ខ្លះ?',
         },
         answer: {
-          en: 'Dotted circles are inserted by the font shaping engine (e.g. HarfBuzz) as a placeholder when it encounters a diacritic or subscript codepoint that has no valid base character preceding it in the correct Unicode order.',
-          km: 'រង្វង់ចុចៗ (◌) ត្រូវបានបន្ថែមដោយម៉ាស៊ីន HarfBuzz នៅពេលដែលស្រៈ ឬជើងត្រូវបានស្ថិតនៅមុនព្យញ្ជនៈដើម ដែលខុសពីលំដាប់ Unicode ស្ដង់ដារ។',
+          en: 'A dotted circle (◌, U+25CC) can appear when a diacritic or subscript sign has no valid base character before it in the expected Unicode order, or when the font is missing a needed glyph. It is a placeholder drawn by the text renderer, not a character that was typed.',
+          km: 'រង្វង់ចុចៗ (◌, U+25CC) អាចលេចឡើង នៅពេលស្រៈ ឬជើងគ្មានព្យញ្ជនៈដើមនៅពីមុខតាមលំដាប់យូនីកូដ ឬនៅពេលពុម្ពអក្សរខ្វះតួអក្សរដែលត្រូវការ។ វាជានិមិត្តសញ្ញាជំនួសដែលបង្ហាញដោយកម្មវិធីបង្ហាញអក្សរ មិនមែនជាតួអក្សរដែលអ្នកវាយនោះទេ។',
         },
       },
     ],
-    relatedGuideSlug: 'cambodian-riel-currency-and-number-system',
+    relatedGuideSlug: 'khmer-unicode-typography-and-rendering-engine-guide',
   },
 
   'age-calculator': {

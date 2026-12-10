@@ -1,58 +1,93 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { useApp } from '@/context/AppContext';
 import { CopyButton } from '@/components/common/CopyButton';
 import { KeyRound, RefreshCw, ShieldCheck, ShieldAlert } from 'lucide-react';
 
+interface PasswordOptions {
+  length: number;
+  useUpper: boolean;
+  useLower: boolean;
+  useNumbers: boolean;
+  useSymbols: boolean;
+  avoidSimilar: boolean;
+}
+
+// Detects client rendering without causing hydration mismatches.
+const subscribeToClient = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+function createPassword(options: PasswordOptions): string {
+  let upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let lower = 'abcdefghijklmnopqrstuvwxyz';
+  let numbers = '0123456789';
+  const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+  if (options.avoidSimilar) {
+    upper = upper.replace(/[IO]/g, '');
+    lower = lower.replace(/[lo]/g, '');
+    numbers = numbers.replace(/[01]/g, '');
+  }
+
+  let chars = '';
+  if (options.useUpper) chars += upper;
+  if (options.useLower) chars += lower;
+  if (options.useNumbers) chars += numbers;
+  if (options.useSymbols) chars += symbols;
+
+  if (!chars) return '';
+
+  const array = new Uint32Array(options.length);
+  if (typeof window !== 'undefined' && window.crypto) {
+    window.crypto.getRandomValues(array);
+  }
+
+  let result = '';
+  for (let i = 0; i < options.length; i++) {
+    result += chars[array[i] % chars.length];
+  }
+  return result;
+}
+
 export function PasswordGenerator() {
   const { locale, t } = useApp();
+  const isClient = useSyncExternalStore(subscribeToClient, getClientSnapshot, getServerSnapshot);
   const [length, setLength] = useState<number>(16);
   const [useUpper, setUseUpper] = useState<boolean>(true);
   const [useLower, setUseLower] = useState<boolean>(true);
   const [useNumbers, setUseNumbers] = useState<boolean>(true);
   const [useSymbols, setUseSymbols] = useState<boolean>(true);
-  const [avoidSimilar, setAvoidSimilar] = useState<boolean>(false);
-  const [password, setPassword] = useState<string>('');
+  const [avoidSimilar] = useState<boolean>(false);
+  const [password, setPassword] = useState<string>(() =>
+    typeof window === 'undefined'
+      ? ''
+      : createPassword({
+          length: 16,
+          useUpper: true,
+          useLower: true,
+          useNumbers: true,
+          useSymbols: true,
+          avoidSimilar: false,
+        })
+  );
 
-  const generatePassword = () => {
-    let chars = '';
-    let upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    let lower = 'abcdefghijklmnopqrstuvwxyz';
-    let numbers = '0123456789';
-    let symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
-
-    if (avoidSimilar) {
-      upper = upper.replace(/[IO]/g, '');
-      lower = lower.replace(/[lo]/g, '');
-      numbers = numbers.replace(/[01]/g, '');
-    }
-
-    if (useUpper) chars += upper;
-    if (useLower) chars += lower;
-    if (useNumbers) chars += numbers;
-    if (useSymbols) chars += symbols;
-
-    if (!chars) {
-      setPassword('');
-      return;
-    }
-
-    const array = new Uint32Array(length);
-    if (typeof window !== 'undefined' && window.crypto) {
-      window.crypto.getRandomValues(array);
-    }
-
-    let result = '';
-    for (let i = 0; i < length; i++) {
-      result += chars[array[i] % chars.length];
-    }
-    setPassword(result);
+  const regenerate = (overrides: Partial<PasswordOptions> = {}) => {
+    setPassword(
+      createPassword({
+        length,
+        useUpper,
+        useLower,
+        useNumbers,
+        useSymbols,
+        avoidSimilar,
+        ...overrides,
+      })
+    );
   };
 
-  useEffect(() => {
-    generatePassword();
-  }, [length, useUpper, useLower, useNumbers, useSymbols, avoidSimilar]);
+  const displayPassword = isClient ? password : '';
 
   // Evaluate strength
   let strengthScore = 0;
@@ -90,7 +125,7 @@ export function PasswordGenerator() {
           </span>
           <button
             type="button"
-            onClick={generatePassword}
+            onClick={() => regenerate()}
             className="flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -100,9 +135,9 @@ export function PasswordGenerator() {
 
         <div className="flex items-center justify-between gap-3 p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
           <span className="font-mono text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 select-all break-all">
-            {password || '—'}
+            {displayPassword || '—'}
           </span>
-          <CopyButton textToCopy={password} label={t.copy} copiedLabel={t.copied} />
+          <CopyButton textToCopy={displayPassword} label={t.copy} copiedLabel={t.copied} />
         </div>
 
         {/* Strength meter */}
@@ -137,7 +172,11 @@ export function PasswordGenerator() {
             min="6"
             max="48"
             value={length}
-            onChange={(e) => setLength(parseInt(e.target.value, 10))}
+            onChange={(e) => {
+              const value = parseInt(e.target.value, 10);
+              setLength(value);
+              regenerate({ length: value });
+            }}
             className="w-full accent-indigo-600 cursor-pointer"
           />
         </div>
@@ -148,7 +187,11 @@ export function PasswordGenerator() {
             <input
               type="checkbox"
               checked={useUpper}
-              onChange={(e) => setUseUpper(e.target.checked)}
+              onChange={(e) => {
+                const checked = e.target.checked;
+                setUseUpper(checked);
+                regenerate({ useUpper: checked });
+              }}
               className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
             />
             <span>{locale === 'km' ? 'អក្សរធំ (A-Z)' : 'Uppercase (A-Z)'}</span>
@@ -158,7 +201,11 @@ export function PasswordGenerator() {
             <input
               type="checkbox"
               checked={useLower}
-              onChange={(e) => setUseLower(e.target.checked)}
+              onChange={(e) => {
+                const checked = e.target.checked;
+                setUseLower(checked);
+                regenerate({ useLower: checked });
+              }}
               className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
             />
             <span>{locale === 'km' ? 'អក្សរតូច (a-z)' : 'Lowercase (a-z)'}</span>
@@ -168,7 +215,11 @@ export function PasswordGenerator() {
             <input
               type="checkbox"
               checked={useNumbers}
-              onChange={(e) => setUseNumbers(e.target.checked)}
+              onChange={(e) => {
+                const checked = e.target.checked;
+                setUseNumbers(checked);
+                regenerate({ useNumbers: checked });
+              }}
               className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
             />
             <span>{locale === 'km' ? 'លេខ (0-9)' : 'Numbers (0-9)'}</span>
@@ -178,7 +229,11 @@ export function PasswordGenerator() {
             <input
               type="checkbox"
               checked={useSymbols}
-              onChange={(e) => setUseSymbols(e.target.checked)}
+              onChange={(e) => {
+                const checked = e.target.checked;
+                setUseSymbols(checked);
+                regenerate({ useSymbols: checked });
+              }}
               className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
             />
             <span>{locale === 'km' ? 'និមិត្តសញ្ញា (!@#$)' : 'Symbols (!@#$...)'}</span>

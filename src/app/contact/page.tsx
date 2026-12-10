@@ -3,7 +3,7 @@ import { ContactClient } from '@/components/contact/ContactClient';
 import { SITE_URL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'Contact & Feedback | KhmerTools 🇰🇭',
+  title: 'Contact & Feedback',
   description: 'Have feedback, questions, or want to suggest a new tool for KhmerTools? We would love to hear from you.',
   alternates: {
     canonical: '/contact',

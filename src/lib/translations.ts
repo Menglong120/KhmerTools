@@ -3,7 +3,7 @@ export type Locale = 'en' | 'km';
 export const UI_STRINGS = {
   en: {
     brandName: 'KhmerTools',
-    tagline: 'Fast, Free & Private Online Utilities for Cambodians & Developers',
+    tagline: 'Khmer writing tools, Buddhist Era dates, and everyday calculators for Cambodia',
     searchPlaceholder: 'Search any tool... (Press Ctrl + K)',
     searchPrompt: 'Type a tool name or keyword...',
     categories: 'Categories',

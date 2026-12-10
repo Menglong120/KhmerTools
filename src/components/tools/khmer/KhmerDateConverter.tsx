@@ -83,8 +83,17 @@ export function KhmerDateConverter() {
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-2">
-            {locale === 'km' ? 'ឆ្នាំគ.ស. + ៥៤៤ / ៥៤៣' : 'AD year + 544 / 543'}
+            {locale === 'km'
+              ? '+៥៤៣ ដល់ថ្ងៃវិសាខបូជា · +៥៤៤ ចាប់ពីថ្ងៃបន្ទាប់'
+              : '+543 through Visak Bochea · +544 from the next day'}
           </p>
+          {zodiacInfo.beYearIsApproximate && (
+            <p className="text-xs text-amber-600 dark:text-amber-500 mt-1">
+              {locale === 'km'
+                ? 'ប្រហាក់ប្រហែល — មិនទាន់មានកាលបរិច្ឆេទវិសាខបូជានៃឆ្នាំនេះទេ'
+                : 'Approximate — Visak Bochea for this year is not in our table'}
+            </p>
+          )}
         </div>
 
         {/* Animal Zodiac */}

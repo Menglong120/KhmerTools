@@ -18,6 +18,13 @@ export interface KhmerZodiacInfo {
   dayOfWeekKhmer: string;
   monthKhmer: string;
   formattedKhmer: string;
+  /**
+   * True when the Buddhist Era year is only an estimate. This happens when the
+   * Gregorian year is missing from the verified Visak Bochea table AND the date
+   * falls inside the moveable festival window (mid-April to end of May), where
+   * the exact +543 / +544 boundary cannot be determined.
+   */
+  beYearIsApproximate: boolean;
 }
 
 export const KHMER_ANIMALS = [
@@ -65,6 +72,94 @@ export const KHMER_MONTHS = [
 
 import { toKhmerDigits } from './khmer-converter';
 
+// Verified Cambodian Visak Bochea (វិសាខបូជា) dates, keyed by Gregorian year.
+// Values are [monthIndex, day] with monthIndex 0-indexed (4 = May).
+//
+// In the Cambodian tradition the Buddhist Era (ព.ស.) advances by one year on the
+// day AFTER Visak Bochea: on Visak Bochea itself the previous B.E. year still
+// applies (+543) and the offset becomes +544 from the following day. Visak
+// Bochea is a moveable lunar festival that falls between late April and late May,
+// so the boundary has to be looked up per year.
+//
+// Sources for the boundary and the example dates:
+//   - Ministry of Information (AKP): "Annual Visak Bochea Day to be Celebrated
+//     This Weekend", 9 May 2025 — Visak Bochea 2025 = 11 May 2025.
+//     https://www.information.gov.kh/articles/158448
+//   - Cambodian 2026 public-holiday lists (Sub-Decree No. 167) — Visak Bochea
+//     2026 = 1 May 2026; a Ministry of Labour Prakas dated 18 April 2024 (after
+//     Khmer New Year, before Visak Bochea) is dated B.E. 2567 = 2024 + 543,
+//     confirming the advance happens after Visak Bochea, not in April.
+const VISAK_BOCHEA: Record<number, readonly [number, number]> = {
+  2015: [4, 2],
+  2016: [4, 20],
+  2017: [4, 10],
+  2018: [3, 29],
+  2019: [4, 18],
+  2020: [4, 6],
+  2021: [3, 26],
+  2022: [4, 15],
+  2023: [4, 4],
+  2024: [4, 22],
+  2025: [4, 11],
+  2026: [4, 1],
+  2027: [4, 20],
+};
+
+// The moveable Visak Bochea window: Khmer New Year (mid-April) through the end
+// of May. Visak Bochea always falls inside this range.
+const KHMER_NEW_YEAR: readonly [number, number] = [3, 14]; // 14 April
+const VISAK_WINDOW_END: readonly [number, number] = [4, 31]; // 31 May
+
+// Lerng Sak (ឡើងស័ក / ថ្ងៃឡើងស័ក), the final day of the Khmer New Year
+// celebration, when the Chula Sakarat (ចុល្លសករាជ) year — and therefore the Sak
+// (ស័ក) — advances. This is a THIRD transition date, distinct from both the
+// 12-animal zodiac (which advances at Khmer New Year) and the Buddhist Era
+// (which advances the day after Visak Bochea). In the modern calendar Lerng Sak
+// falls on 16 April.
+const LERNG_SAK: readonly [number, number] = [3, 16]; // 16 April
+
+/**
+ * Resolves the Buddhist Era year for a Gregorian date.
+ *
+ * The B.E. year is `adYear + 543` up to and including Visak Bochea and
+ * `adYear + 544` from the day after Visak Bochea.
+ *
+ * `approximate` is true only when the Gregorian year is missing from the
+ * verified VISAK_BOCHEA table AND the date falls inside the moveable Visak
+ * Bochea window — the one case where the +543 / +544 boundary cannot be
+ * determined from the data available.
+ */
+function resolveBuddhistEra(
+  adYear: number,
+  month: number,
+  day: number
+): { beYear: number; approximate: boolean } {
+  const visak = VISAK_BOCHEA[adYear];
+  if (visak) {
+    const [visakMonth, visakDay] = visak;
+    const afterVisakBochea = month > visakMonth || (month === visakMonth && day > visakDay);
+    return { beYear: adYear + (afterVisakBochea ? 544 : 543), approximate: false };
+  }
+
+  const [nyMonth, nyDay] = KHMER_NEW_YEAR;
+  const beforeKhmerNewYear = month < nyMonth || (month === nyMonth && day < nyDay);
+  if (beforeKhmerNewYear) {
+    // Visak Bochea is always later in the year, so +543 is certain.
+    return { beYear: adYear + 543, approximate: false };
+  }
+
+  const [windowMonth, windowDay] = VISAK_WINDOW_END;
+  const afterVisakWindow = month > windowMonth || (month === windowMonth && day > windowDay);
+  if (afterVisakWindow) {
+    // Visak Bochea always falls before June, so +544 is certain.
+    return { beYear: adYear + 544, approximate: false };
+  }
+
+  // Inside the moveable window the exact boundary is unknown for this year.
+  // Return a best-effort value but flag it rather than guessing silently.
+  return { beYear: adYear + 544, approximate: true };
+}
+
 /**
  * Calculates Buddhist Era (ព.ស.), Khmer Animal Zodiac and Sak for a given date
  */
@@ -74,22 +169,29 @@ export function getKhmerZodiacInfo(dateInput: Date | string): KhmerZodiacInfo {
   const month = date.getMonth(); // 0-indexed (3 is April)
   const day = date.getDate();
 
-  // In Cambodian tradition, Buddhist Era (ព.ស.) turns over after Vesak / Khmer New Year (mid-April, ~April 14).
-  // Standard AD to BE offset is +543 (prior to Vesak) or +544 (after Vesak) in Khmer civil tradition;
-  // Official Buddhist Era calendar year is AD + 544 after Khmer New Year.
+  // The 12-animal zodiac (ឆ្នាំ) changes at Khmer New Year (mid-April).
+  // Formula based on reference: 4 AD was Rat (ជូត); 2024 is Dragon (រោង).
   const isAfterKhmerNewYear = month > 3 || (month === 3 && day >= 14);
-  const beYear = adYear + (isAfterKhmerNewYear ? 544 : 543);
-
-  // Zodiac animal: In 2024 (after April), it's Dragon (រោង).
-  // Formula based on reference: 4 AD was Rat (ជូត)
-  // Check index relative to 4 AD
   const animalYear = isAfterKhmerNewYear ? adYear : adYear - 1;
   const animalIndex = ((animalYear - 4) % 12 + 12) % 12;
   const animal = KHMER_ANIMALS[animalIndex];
 
-  // Sak (era cycle 1-10):
-  // Buddhist Era year determines the Sak. (beYear % 10)
-  const sakIndex = beYear % 10;
+  // Buddhist Era (ព.ស.) is +543 up to and including Visak Bochea and +544 from
+  // the day after Visak Bochea. See resolveBuddhistEra for the exact-year vs.
+  // estimate handling.
+  const { beYear, approximate: beYearIsApproximate } = resolveBuddhistEra(adYear, month, day);
+
+  // Sak (ស័ក) is the last digit of the Chula Sakarat (ចុល្លសករាជ) year, not of
+  // the Buddhist Era year. The Chula Sakarat year advances at Lerng Sak (mid
+  // April), so it is date-aware and is NOT the same as `beYear - 1182`: during
+  // the window from Lerng Sak up to the day after Visak Bochea the B.E. year has
+  // not yet advanced (so `beYear - 1182` would be one short), while the Chula
+  // Sakarat year already has. In steady state (after Visak Bochea) the identity
+  // `chulaSakaratYear = beYear - 1182` holds.
+  const [lerngSakMonth, lerngSakDay] = LERNG_SAK;
+  const afterLerngSak = month > lerngSakMonth || (month === lerngSakMonth && day >= lerngSakDay);
+  const chulaSakaratYear = adYear - (afterLerngSak ? 638 : 639);
+  const sakIndex = chulaSakaratYear % 10;
   const sak = KHMER_SAK[sakIndex];
 
   const dayOfWeekKhmer = KHMER_DAYS[date.getDay()];
@@ -107,5 +209,6 @@ export function getKhmerZodiacInfo(dateInput: Date | string): KhmerZodiacInfo {
     dayOfWeekKhmer,
     monthKhmer,
     formattedKhmer,
+    beYearIsApproximate,
   };
 }

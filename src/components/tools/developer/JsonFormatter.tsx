@@ -5,6 +5,14 @@ import { useApp } from '@/context/AppContext';
 import { CopyButton } from '@/components/common/CopyButton';
 import { Code, Download, Trash2, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
 
+type JsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | JsonValue[]
+  | { [key: string]: JsonValue };
+
 export function JsonFormatter() {
   const { locale, t } = useApp();
   const [jsonInput, setJsonInput] = useState<string>(
@@ -51,13 +59,14 @@ export function JsonFormatter() {
   const sortKeys = () => {
     try {
       const parsed = JSON.parse(jsonInput);
-      const sortObj = (obj: any): any => {
+      const sortObj = (obj: JsonValue): JsonValue => {
         if (Array.isArray(obj)) return obj.map(sortObj);
         if (obj !== null && typeof obj === 'object') {
-          return Object.keys(obj)
+          const record = obj as { [key: string]: JsonValue };
+          return Object.keys(record)
             .sort()
-            .reduce((acc: any, key) => {
-              acc[key] = sortObj(obj[key]);
+            .reduce<{ [key: string]: JsonValue }>((acc, key) => {
+              acc[key] = sortObj(record[key]);
               return acc;
             }, {});
         }

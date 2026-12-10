@@ -7,7 +7,7 @@ import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { BookOpen, Clock, Calendar, ArrowRight, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Educational Guides & Reference Documentation | KhmerTools 🇰🇭',
+  title: 'Educational Guides & Reference Documentation',
   description:
     'Comprehensive guides and technical documentation on Cambodian Riel currency, Khmer numbers, Buddhist Era calendar calculations, and client-side developer security.',
   alternates: {
@@ -57,7 +57,7 @@ export default function GuidesIndexPage() {
 
       {/* Grid of Guides */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-        {GUIDES.map((guide) => (
+        {[...GUIDES].sort((a, b) => Number(a.category !== 'khmer') - Number(b.category !== 'khmer')).map((guide) => (
           <article
             key={guide.slug}
             className="flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-xs hover:border-indigo-400/60 dark:hover:border-indigo-500/60 hover:shadow-md transition-all group"
@@ -78,16 +78,28 @@ export default function GuidesIndexPage() {
                   {guide.title.en}
                 </Link>
               </h2>
+              <p lang="km" className="text-sm text-slate-600 dark:text-slate-300">
+                {guide.title.km}
+              </p>
 
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pt-1">
                 {guide.summary.en}
               </p>
+              <p lang="km" className="text-xs text-slate-500 dark:text-slate-500 leading-relaxed">
+                {guide.summary.km}
+              </p>
             </div>
 
             <div className="pt-6 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-              <span className="flex items-center gap-1 text-slate-400">
-                <Calendar className="w-3 h-3" />
-                <span>{guide.updatedAt}</span>
+              <span className="flex items-center gap-3 text-slate-400">
+                <span className="flex items-center gap-1">
+                  <Calendar className="w-3 h-3" />
+                  <span>Published {guide.publishedAt}</span>
+                </span>
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3 h-3" />
+                  <span>Updated {guide.updatedAt}</span>
+                </span>
               </span>
               <Link
                 href={`/guides/${guide.slug}`}

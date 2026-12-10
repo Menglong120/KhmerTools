@@ -1,6 +1,13 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { Locale, UI_STRINGS } from '@/lib/translations';
 
 type Theme = 'light' | 'dark' | 'system';
@@ -17,80 +24,117 @@ interface AppContextType {
   setIsSearchOpen: (open: boolean) => void;
 }
 
+const LOCALE_STORAGE_KEY = 'khmertools_locale_v2';
+const THEME_STORAGE_KEY = 'khmertools_theme';
+
+function isLocale(value: string | null): value is Locale {
+  return value === 'en' || value === 'km';
+}
+
+function isTheme(value: string | null): value is Theme {
+  return value === 'light' || value === 'dark' || value === 'system';
+}
+
+/**
+ * Minimal external store backed by localStorage, consumed via useSyncExternalStore.
+ * The server snapshot falls back to a constant so SSR output stays stable and
+ * hydration never mismatches: the saved value is applied right after hydration.
+ */
+function createPersistentStore<T extends string>(
+  key: string,
+  fallback: T,
+  isValid: (value: string | null) => value is T,
+  resolveDefault?: () => T
+) {
+  const listeners = new Set<() => void>();
+
+  const getSnapshot = (): T => {
+    if (typeof window === 'undefined') return fallback;
+    const stored = window.localStorage.getItem(key);
+    if (isValid(stored)) return stored;
+    return resolveDefault ? resolveDefault() : fallback;
+  };
+
+  return {
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    getSnapshot,
+    getServerSnapshot: (): T => fallback,
+    set(value: T) {
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(key, value);
+      }
+      listeners.forEach((listener) => listener());
+    },
+  };
+}
+
+const localeStore = createPersistentStore<Locale>(LOCALE_STORAGE_KEY, 'km', isLocale);
+
+const themeStore = createPersistentStore<Theme>(
+  THEME_STORAGE_KEY,
+  'light',
+  isTheme,
+  () => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+);
+
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+  if (theme === 'dark') {
+    root.classList.add('dark');
+  } else if (theme === 'light') {
+    root.classList.remove('dark');
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    root.classList.add('dark');
+  } else {
+    root.classList.remove('dark');
+  }
+}
+
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('en');
-  const [theme, setThemeState] = useState<Theme>('light');
+  const locale = useSyncExternalStore(
+    localeStore.subscribe,
+    localeStore.getSnapshot,
+    localeStore.getServerSnapshot
+  );
+  const theme = useSyncExternalStore(
+    themeStore.subscribe,
+    themeStore.getSnapshot,
+    themeStore.getServerSnapshot
+  );
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
+  // Keep the document language attribute in sync with the active locale.
   useEffect(() => {
-    // Read saved locale using v2 key to reset stale pre-AdSense Khmer session defaults
-    const savedLocale = localStorage.getItem('khmertools_locale_v2') as Locale | null;
-    if (savedLocale === 'en' || savedLocale === 'km') {
-      setLocaleState(savedLocale);
-      document.documentElement.lang = savedLocale;
-    } else {
-      // Default to English for AdSense compliance and new sessions
-      setLocaleState('en');
-      localStorage.setItem('khmertools_locale_v2', 'en');
-      document.documentElement.lang = 'en';
-    }
+    document.documentElement.lang = locale;
+  }, [locale]);
 
-    // Read saved theme
-    const savedTheme = localStorage.getItem('khmertools_theme') as Theme | null;
-    if (savedTheme) {
-      setThemeState(savedTheme);
-      applyTheme(savedTheme);
-    } else {
-      // Check system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const initialTheme = prefersDark ? 'dark' : 'light';
-      setThemeState(initialTheme);
-      applyTheme(initialTheme);
-    }
+  // Keep the root element's theme class in sync with the active theme.
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
-    setMounted(true);
+  const setLocale = useCallback((newLocale: Locale) => {
+    localeStore.set(newLocale);
   }, []);
 
-  const applyTheme = (th: Theme) => {
-    const root = document.documentElement;
-    if (th === 'dark') {
-      root.classList.add('dark');
-    } else if (th === 'light') {
-      root.classList.remove('dark');
-    } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (prefersDark) {
-        root.classList.add('dark');
-      } else {
-        root.classList.remove('dark');
-      }
-    }
-  };
+  const toggleLocale = useCallback(() => {
+    localeStore.set(locale === 'km' ? 'en' : 'km');
+  }, [locale]);
 
-  const setLocale = (newLocale: Locale) => {
-    setLocaleState(newLocale);
-    localStorage.setItem('khmertools_locale_v2', newLocale);
-    document.documentElement.lang = newLocale;
-  };
+  const setTheme = useCallback((newTheme: Theme) => {
+    themeStore.set(newTheme);
+  }, []);
 
-  const toggleLocale = () => {
-    const next = locale === 'km' ? 'en' : 'km';
-    setLocale(next);
-  };
-
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    localStorage.setItem('khmertools_theme', newTheme);
-    applyTheme(newTheme);
-  };
-
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-  };
+  const toggleTheme = useCallback(() => {
+    themeStore.set(theme === 'dark' ? 'light' : 'dark');
+  }, [theme]);
 
   // Keyboard shortcut for search (Ctrl+K or Cmd+K)
   useEffect(() => {

@@ -95,8 +95,8 @@ export const TOOLS: ToolMeta[] = [
           km: 'តើឧបករណ៍នេះគាំទ្រលេខធំៗ និងលេខក្បៀស (ទសភាគ) ដែរឬទេ?'
         },
         answer: {
-          en: 'Yes! It accurately spells out numbers into thousands, millions, billions, and trillions, including decimal cents.',
-          km: 'បាទ/ចាស! ឧបករណ៍នេះគាំទ្រការអានលេខរហូតដល់ខ្ទង់លាន ប៊ីលាន ទ្រីលាន ព្រមទាំងលេខទសភាគផងដែរ។'
+          en: 'Yes. It spells out whole numbers up to the trillions, and decimals are read digit by digit after the word ចុច (point).',
+          km: 'បាទ/ចាស! ឧបករណ៍នេះអានលេខគត់រហូតដល់ខ្ទង់ទ្រីលាន ហើយលេខទសភាគអានម្តងមួយតួ បន្ទាប់ពីពាក្យ "ចុច"។'
         }
       },
       {
@@ -105,8 +105,8 @@ export const TOOLS: ToolMeta[] = [
           km: 'តើខ្ញុំអាចប្រើប្រាស់វាសម្រាប់វិក្កយបត្រ និងកិច្ចសន្យាផ្លូវការបានទេ?'
         },
         answer: {
-          en: 'Yes, the spelling adheres to official Cambodian orthography conventions used in banks and ministries.',
-          km: 'អាចបាន! ទម្រង់អក្សរខ្មែរគឺត្រឹមត្រូវតាមក្បួនវេយ្យាករណ៍ និងវចនានុក្រមខ្មែរដែលធនាគារ និងស្ថាប័ននានាប្រើប្រាស់។'
+          en: 'The spelling follows conventional Khmer number reading. It is a helpful reference, but for legal or financial documents you should confirm the exact wording required by the receiving bank or institution.',
+          km: 'ការអានតាមទម្រង់នេះ គឺស្របតាមបែបអានលេខខ្មែរជាទូទៅ។ យ៉ាងណាមិញ សម្រាប់ឯកសារផ្លូវច្បាប់ ឬហិរញ្ញវត្ថុ គួរផ្ទៀងផ្ទាត់ជាមួយធនាគារ ឬស្ថាប័នទទួល អំពីទម្រង់ដែលត្រូវការ។'
         }
       }
     ]
@@ -193,8 +193,8 @@ export const TOOLS: ToolMeta[] = [
           km: 'តើការគណនាពុទ្ធសករាជ (ព.ស.) នៅក្នុងប្រទេសកម្ពុជាធ្វើឡើងដូចម្តេច?'
         },
         answer: {
-          en: 'In Cambodia, Buddhist Era is calculated by adding 544 years to the Gregorian year after the Khmer New Year (mid-April), or 543 years prior to it.',
-          km: 'នៅប្រទេសកម្ពុជា ពុទ្ធសករាជត្រូវបានគិតដោយបូកបន្ថែម ៥៤៤ ឆ្នាំលើឆ្នាំសកល (ក្រោយចូលឆ្នាំខ្មែរ) ឬ ៥៤៣ ឆ្នាំ (មុនចូលឆ្នាំខ្មែរ)។'
+          en: 'In Cambodia, Buddhist Era adds 543 years to the Gregorian year through Visak Bochea and 544 years from the day after Visak Bochea. Visak Bochea is a moveable festival that falls in late April or May, so the B.E. year changes in that window rather than on 1 January or at Khmer New Year.',
+          km: 'នៅប្រទេសកម្ពុជា ពុទ្ធសករាជបូក ៥៤៣ ឆ្នាំលើឆ្នាំសកល រហូតដល់វិសាខបូជា និងបូក ៥៤៤ ឆ្នាំ ចាប់ពីថ្ងៃបន្ទាប់ពីវិសាខបូជា។ វិសាខបូជាជាពិធីបុណ្យចល័ត ដែលធ្លាក់នៅចុងខែមេសា ឬខែឧសភា ដូច្នេះឆ្នាំព.ស. ប្តូរក្នុងអំឡុងពេលនោះ មិនមែននៅថ្ងៃទី ១ មករា ឬចូលឆ្នាំខ្មែរឡើយ។'
         }
       }
     ]
@@ -208,12 +208,12 @@ export const TOOLS: ToolMeta[] = [
       km: 'ឧបករណ៍តម្រៀប និងជួសជុលយូនីកូដខ្មែរ'
     },
     shortDescription: {
-      en: 'Repair broken Khmer subscript fonts, vowels, and diacritic rendering order.',
-      km: 'ជួសជុលអក្សរខ្មែរដែលខូចទម្រង់ ជើងស្រេច ឬលំដាប់ស្រៈ និងសញ្ញាខុសតាមស្តង់ដារ។'
+      en: 'Clean up Khmer text with misordered vowels, subscripts, or hidden spaces.',
+      km: 'សម្អាតអក្សរខ្មែរដែលមានលំដាប់ស្រៈ ជើង ឬចន្លោះលាក់កំបាំងខុស។'
     },
     description: {
-      en: 'Fixes corrupted or misordered Khmer Unicode text sequences caused by old keyboard layouts or PDF extractions. Ensures perfect rendering across all browsers and devices.',
-      km: 'ជួយកែសម្រួលលំដាប់តួអក្សរខ្មែរដែលវាយខុសលំដាប់ (ដូចជា ស្រៈមុនជើង) ឱ្យត្រឹមត្រូវតាមស្តង់ដារ Unicode 3.0+ ដើម្បីកុំឱ្យចេញប្រអប់ការ៉េ ឬស្រៈរត់ខុសកន្លែង។'
+      en: 'Cleans up common issues in Khmer text pasted from old keyboard layouts or PDF exports, such as a vowel placed before its subscript (Coeng) consonant and repeated hidden Zero-Width Spaces.',
+      km: 'សម្អាតបញ្ហាទូទៅនៃអក្សរខ្មែរដែលចម្លងពីក្តារចុចចាស់ ឬ PDF ដូចជា ស្រៈនៅមុនជើង និងចន្លោះ ZWSP ដដែលៗ។'
     },
     iconName: 'Wrench',
     popular: false,
@@ -221,12 +221,12 @@ export const TOOLS: ToolMeta[] = [
     instructions: {
       en: [
         'Paste the text with broken rendering or misplaced Khmer letters.',
-        'Click "Normalize & Fix".',
+        'The cleaned text appears automatically in the result panel.',
         'Copy the corrected Unicode text.'
       ],
       km: [
         'ចម្លងអត្ថបទដែលមានបញ្ហាអក្សរខូច ឬលោតខុសទម្រង់ដាក់ក្នុងប្រអប់។',
-        'ចុច "ជួសជុល និងតម្រៀប"។',
+        'អត្ថបទដែលបានសម្អាតនឹងបង្ហាញដោយស្វ័យប្រវត្តិនៅផ្នែកលទ្ធផល។',
         'ចម្លងអត្ថបទដែលបានកែសម្រួលរួច។'
       ]
     },
@@ -237,8 +237,8 @@ export const TOOLS: ToolMeta[] = [
           km: 'ហេតុអ្វីបានជាពាក្យខ្មែរមួយចំនួនបង្ហាញរង្វង់មូលចុចៗ (◌)?'
         },
         answer: {
-          en: 'Dotted circles (◌) occur when vowels or subscript signs (Coeng) are typed out of the official Unicode sequence. This tool fixes the order automatically.',
-          km: 'រង្វង់មូលចុចៗ (◌) កើតឡើងនៅពេលដែលស្រៈ ឬជើងត្រូវបានវាយខុសលំដាប់ក្បួនយូនីកូដ។ ឧបករណ៍នេះនឹងតម្រៀបវាឱ្យត្រូវតាមលំដាប់ដើមឡើងវិញ។'
+          en: 'A vowel or subscript sign (Coeng) typed before its base consonant, or a missing font glyph, can make a dotted circle (◌) appear. The tool reorders the common vowel-before-coeng case automatically.',
+          km: 'នៅពេលស្រៈ ឬជើងត្រូវវាយនៅមុនព្យញ្ជនៈដើម ឬពុម្ពអក្សរខ្វះតួអក្សរ អាចបង្ហាញរង្វង់មូល (◌)។ ឧបករណ៍នេះតម្រៀបករណីស្រៈមុនជើងឱ្យត្រូវវិញដោយស្វ័យប្រវត្តិ។'
         }
       }
     ]

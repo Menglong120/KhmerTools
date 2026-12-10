@@ -36,6 +36,20 @@ export function ToolCard({ tool }: ToolCardProps) {
       ? tool.shortDescription
       : (locale === 'km' && tool.shortDescription.km) || tool.shortDescription.en;
 
+  const altName =
+    typeof tool.name === 'string'
+      ? null
+      : locale === 'km'
+        ? tool.name.en
+        : tool.name.km;
+
+  const altDescription =
+    typeof tool.shortDescription === 'string'
+      ? null
+      : locale === 'km'
+        ? tool.shortDescription.en
+        : tool.shortDescription.km;
+
   const categoryColor = {
     khmer: 'text-amber-600 bg-amber-50 border-amber-200/70 dark:text-amber-400 dark:bg-amber-950/40 dark:border-amber-800/40',
     calculator: 'text-blue-600 bg-blue-50 border-blue-200/70 dark:text-blue-400 dark:bg-blue-950/40 dark:border-blue-800/40',
@@ -76,12 +90,24 @@ export function ToolCard({ tool }: ToolCardProps) {
         </div>
 
         <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors flex items-center justify-between">
-          <span>{displayName}</span>
+          <span>
+            {displayName}
+            {altName && altName !== displayName && (
+              <span lang={locale === 'km' ? 'en' : 'km'} className="block text-xs font-medium text-slate-500 dark:text-slate-400">
+                {altName}
+              </span>
+            )}
+          </span>
           <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200 text-indigo-500" />
         </h3>
 
-        <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+        <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
           {displayDescription}
+          {altDescription && altDescription !== displayDescription && (
+            <span lang={locale === 'km' ? 'en' : 'km'} className="block mt-1 text-slate-500 dark:text-slate-500">
+              {altDescription}
+            </span>
+          )}
         </p>
       </div>
 

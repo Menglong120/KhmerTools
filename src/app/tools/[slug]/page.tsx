@@ -12,6 +12,9 @@ import { AdSlot } from '@/components/layout/AdSlot';
 import { ToolIcon } from '@/components/common/ToolIcon';
 import { getToolEditorial } from '@/lib/tool-details';
 import { getGuideBySlug } from '@/lib/guides-data';
+import { numberToKhmerCurrency } from '@/lib/khmer-converter';
+import { analyzeKhmerText, highlightZWSP, normalizeKhmerUnicode, ZWSP } from '@/lib/khmer-text';
+import { getKhmerZodiacInfo } from '@/lib/khmer-zodiac';
 import {
   ShieldCheck,
   BookOpen,
@@ -22,6 +25,79 @@ import {
   Layers,
   ArrowRight,
 } from 'lucide-react';
+
+function checkedExamples(
+  slug: string
+): { title: string; titleKm?: string; intro: string; introKm?: string; rows: { input: string; output: string }[] } | null {
+  if (slug === 'khmer-number-converter') {
+    const amounts = [4500, 125000, 1005, 2350000];
+    return {
+      title: 'Spellings this tool produces',
+      titleKm: 'ការសរសេរជាអក្សរដែលឧបករណ៍នេះបង្កើត',
+      intro: 'Each line is the cheque spelling from the same function as the converter above: Khmer words, then the amount in Khmer digits.',
+      introKm: 'បន្ទាត់នីមួយៗគឺជាការសរសេរចំនួនជាអក្សរខ្មែរសម្រាប់សែក ដែលបង្កើតដោយមុខងារដូចគ្នានឹងឧបករណ៍ខាងលើ៖ ជាពាក្យខ្មែរ បន្ទាប់មកជាលេខខ្មែរ។',
+      rows: amounts.map((amount) => ({
+        input: amount.toLocaleString('en-US'),
+        output: numberToKhmerCurrency(amount, 'KHR'),
+      })),
+    };
+  }
+
+  if (slug === 'khmer-date-converter') {
+    const samples = [
+      new Date(2026, 1, 14),
+      new Date(2026, 3, 14),
+      new Date(2026, 10, 15),
+    ];
+    return {
+      title: 'Dates this tool produces',
+      titleKm: 'កាលបរិច្ឆេទដែលឧបករណ៍នេះបង្កើត',
+      intro: 'Buddhist Era on this page adds 543 years through Visak Bochea and 544 years from the day after Visak Bochea, so the B.E. year changes in late April or May. The 12-animal cycle changes separately at Khmer New Year in mid-April.',
+      introKm: 'នៅលើទំព័រនេះ ពុទ្ធសករាជបូក ៥៤៣ ឆ្នាំ រហូតដល់វិសាខបូជា និងបូក ៥៤៤ ឆ្នាំ ចាប់ពីថ្ងៃបន្ទាប់ពីវិសាខបូជា ដូច្នេះឆ្នាំព.ស. ប្តូរនៅចុងខែមេសា ឬខែឧសភា។ ឆ្នាំសត្វទាំង ១២ វិញ ប្តូរដោយឡែកនៅចូលឆ្នាំខ្មែរ កណ្តាលខែមេសា។',
+      rows: samples.map((date) => {
+        const info = getKhmerZodiacInfo(date);
+        const label = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        return {
+          input: label,
+          output: `ព.ស. ${info.beYearKhmer} (${info.beYear}) · ឆ្នាំ${info.animal.khmer} (${info.animal.english}) · ${info.sak.khmer}`,
+        };
+      }),
+    };
+  }
+
+  if (slug === 'khmer-text-utilities') {
+    const sample = `សួស្តី${ZWSP}ពិភពលោក`;
+    const stats = analyzeKhmerText(sample);
+    return {
+      title: 'What the counter sees in one sentence',
+      titleKm: 'អ្វីដែលឧបករណ៍រាប់ឃើញក្នុងប្រយោគមួយ',
+      intro: 'The sample is “សួស្តី” and “ពិភពលោក” with one invisible word break (U+200B) between them. No visible space is required.',
+      introKm: 'គំរូគឺពាក្យ «សួស្តី» និង «ពិភពលោក» ដោយមានចន្លោះបំបែកពាក្យមើលមិនឃើញមួយ (U+200B) នៅចន្លោះ។ មិនចាំបាច់មានចន្លោះឃើញឡើយ។',
+      rows: [
+        { input: 'Marked word break', output: highlightZWSP(sample, '│') },
+        { input: 'Zero-width spaces', output: String(stats.zwspCount) },
+        { input: 'Consonants', output: String(stats.consonantsCount) },
+        { input: 'Dependent vowels', output: String(stats.dependentVowelsCount) },
+      ],
+    };
+  }
+
+  if (slug === 'khmer-unicode-sorter') {
+    const broken = '\u1781\u17B6\u17D2\u1798';
+    return {
+      title: 'One order this fixer repairs',
+      titleKm: 'លំដាប់មួយដែលឧបករណ៍នេះជួសជុល',
+      intro: 'Unicode wants consonant, then coeng and subscript, then the vowel. The first cell is vowel-before-coeng. The second cell is the same syllables after normalizeKhmerUnicode.',
+      introKm: 'យូនីកូដតម្រូវឱ្យមានតួអក្សរ បន្ទាប់មកជើង និងស្រៈ។ ប្រអប់ទីមួយគឺស្រៈមុនជើង។ ប្រអប់ទីពីរគឺព្យាង្គដូចគ្នាបន្ទាប់ពី normalizeKhmerUnicode។',
+      rows: [
+        { input: 'Typed vowel before coeng', output: broken },
+        { input: 'After repair', output: normalizeKhmerUnicode(broken) },
+      ],
+    };
+  }
+
+  return null;
+}
 
 interface ToolPageProps {
   params: Promise<{
@@ -51,7 +127,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   return {
     title,
     description,
-    keywords: [...tool.tags, tool.name.en, 'KhmerTools', 'online utility'],
+    keywords: [...tool.tags, tool.name.en, tool.name.km, 'KhmerTools'],
     alternates: {
       canonical: `/tools/${tool.slug}`,
     },
@@ -85,12 +161,14 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   const combinedFaqs = [...(tool.faqs || []), ...(editorial.extraFaqs || [])];
 
+  const examples = checkedExamples(tool.slug);
+
   const relatedTools = TOOLS.filter(
     (t) => t.category === tool.category && t.slug !== tool.slug
   ).slice(0, 3);
 
   // Schema.org Structured Data with Rich Snippets (WebApplication, BreadcrumbList, FAQPage)
-  const schemaGraph: any[] = [
+  const schemaGraph: Record<string, unknown>[] = [
     {
       '@type': 'WebApplication',
       '@id': `${SITE_URL}/tools/${tool.slug}#webapp`,
@@ -197,8 +275,14 @@ export default async function ToolPage({ params }: ToolPageProps) {
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
               {tool.name.en}
             </h1>
+            <p lang="km" className="mt-1 text-base text-slate-700 dark:text-slate-300">
+              {tool.name.km}
+            </p>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               {tool.description.en}
+            </p>
+            <p lang="km" className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              {tool.description.km}
             </p>
           </div>
         </div>
@@ -214,6 +298,45 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
       {/* Bottom AdSlot */}
       <AdSlot slotId="tool-bottom-banner" />
+
+      {examples && (
+        <section className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800/80 shadow-xs space-y-4">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
+            {examples.title}
+            {examples.titleKm && (
+              <span lang="km" className="block text-base font-semibold text-slate-500 dark:text-slate-400 mt-1">
+                {examples.titleKm}
+              </span>
+            )}
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            {examples.intro}
+          </p>
+          {examples.introKm && (
+            <p lang="km" className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              {examples.introKm}
+            </p>
+          )}
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wide text-slate-500">
+                  <th className="py-2 pr-4 font-semibold">Input</th>
+                  <th className="py-2 font-semibold">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {examples.rows.map((row) => (
+                  <tr key={row.input} className="border-b border-slate-100 dark:border-slate-800/80 align-top">
+                    <td className="py-3 pr-4 text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.input}</td>
+                    <td lang="km" className="py-3 text-slate-900 dark:text-slate-100">{row.output}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* Deep Dive & How It Works (High Value Editorial Content) */}
       <section className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800/80 shadow-xs space-y-6">
@@ -233,11 +356,13 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
         <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           <p>{editorial.overview.en}</p>
+          <p lang="km">{editorial.overview.km}</p>
 
           <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 pt-2">
-            Algorithmic Logic &amp; Calculation
+            How the result is produced
           </h3>
           <p>{editorial.howItWorks.en}</p>
+          <p lang="km">{editorial.howItWorks.km}</p>
         </div>
 
         {/* Technical Standards Box */}
@@ -246,6 +371,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
             Technical Standards & Compliance
           </span>
           <p>{editorial.standards.en}</p>
+          <p lang="km">{editorial.standards.km}</p>
         </div>
       </section>
 
@@ -263,9 +389,15 @@ export default async function ToolPage({ params }: ToolPageProps) {
             >
               <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 {feat.title.en}
+                <span lang="km" className="block font-medium text-slate-500 dark:text-slate-400">
+                  {feat.title.km}
+                </span>
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 {feat.desc.en}
+              </p>
+              <p lang="km" className="text-xs text-slate-500 dark:text-slate-500 leading-relaxed">
+                {feat.desc.km}
               </p>
             </div>
           ))}
@@ -286,9 +418,15 @@ export default async function ToolPage({ params }: ToolPageProps) {
             >
               <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 {uc.title.en}
+                <span lang="km" className="block font-medium text-slate-500 dark:text-slate-400">
+                  {uc.title.km}
+                </span>
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pt-1">
                 {uc.desc.en}
+              </p>
+              <p lang="km" className="text-xs text-slate-500 leading-relaxed">
+                {uc.desc.km}
               </p>
             </div>
           ))}
@@ -307,10 +445,15 @@ export default async function ToolPage({ params }: ToolPageProps) {
         </div>
 
         <div className="space-y-2 pt-2">
-          <ol className="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-decimal list-inside">
+          <ol className="space-y-3 text-sm text-slate-600 dark:text-slate-400 list-decimal list-inside">
             {tool.instructions.en.map((step, idx) => (
               <li key={idx} className="leading-relaxed">
-                {step}
+                <span>{step}</span>
+                {tool.instructions.km[idx] && (
+                  <span lang="km" className="block text-slate-500 dark:text-slate-500 mt-0.5">
+                    {tool.instructions.km[idx]}
+                  </span>
+                )}
               </li>
             ))}
           </ol>
@@ -326,9 +469,15 @@ export default async function ToolPage({ params }: ToolPageProps) {
             </span>
             <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
               {relatedGuide.title.en}
+              <span lang="km" className="block text-sm font-medium text-slate-600 dark:text-slate-300">
+                {relatedGuide.title.km}
+              </span>
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 max-w-xl">
               {relatedGuide.summary.en}
+            </p>
+            <p lang="km" className="text-xs text-slate-500 dark:text-slate-500 max-w-xl">
+              {relatedGuide.summary.km}
             </p>
           </div>
           <Link
@@ -342,12 +491,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       )}
 
       {/* Extended FAQs Accordion (Clean English) */}
-      <FAQSection
-        faqs={combinedFaqs.map((faq) => ({
-          question: faq.question.en,
-          answer: faq.answer.en,
-        }))}
-      />
+      <FAQSection faqs={combinedFaqs} />
 
       {/* Related Tools */}
       {relatedTools.length > 0 && (
@@ -373,8 +517,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
                   id: relTool.id,
                   slug: relTool.slug,
                   category: relTool.category,
-                  name: relTool.name.en,
-                  shortDescription: relTool.shortDescription.en,
+                  name: relTool.name,
+                  shortDescription: relTool.shortDescription,
                   iconName: relTool.iconName,
                   popular: relTool.popular,
                   tags: relTool.tags,

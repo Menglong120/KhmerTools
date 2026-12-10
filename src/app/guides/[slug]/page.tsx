@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
   }
 
   return {
-    title: `${guide.title.en} | KhmerTools 🇰🇭 Guides`,
+    title: guide.title.en,
     description: guide.summary.en,
     keywords: [...guide.tags, 'Cambodia', 'KhmerTools Guide', 'Tutorial'],
     alternates: {
@@ -123,6 +123,9 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
           {guide.title.en}
         </h1>
+        <p lang="km" className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-snug">
+          {guide.title.km}
+        </p>
 
         {/* Metadata row */}
         <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400 pt-2 border-b border-slate-200/80 dark:border-slate-800/80 pb-4">
@@ -132,6 +135,10 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
           </span>
           <span className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5" />
+            <span>Published {guide.publishedAt}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5" />
             <span>Updated {guide.updatedAt}</span>
           </span>
           <span className="flex items-center gap-1.5">
@@ -148,6 +155,9 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
         </span>
         <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
           {guide.summary.en}
+        </p>
+        <p lang="km" className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          {guide.summary.km}
         </p>
       </div>
 
@@ -190,10 +200,16 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
                 {section.title.en}
               </h2>
+              <p lang="km" className="text-base text-slate-600 dark:text-slate-300">
+                {section.title.km}
+              </p>
             </div>
 
             <div className="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed pt-2">
               <div className="whitespace-pre-line">{section.content.en}</div>
+              <div lang="km" className="whitespace-pre-line border-t border-slate-100 dark:border-slate-800 pt-4 text-slate-600 dark:text-slate-400">
+                {section.content.km}
+              </div>
             </div>
           </section>
         ))}
@@ -230,8 +246,8 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                   id: tool.id,
                   slug: tool.slug,
                   category: tool.category,
-                  name: tool.name.en,
-                  shortDescription: tool.shortDescription.en,
+                  name: tool.name,
+                  shortDescription: tool.shortDescription,
                   iconName: tool.iconName,
                   popular: tool.popular,
                   tags: tool.tags,

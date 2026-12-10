@@ -28,7 +28,7 @@ export interface GuideArticle {
   }[];
 }
 
-export const GUIDES: GuideArticle[] = [
+const GUIDE_SOURCE: Omit<GuideArticle, 'readTime'>[] = [
   {
     slug: 'cambodian-riel-currency-and-number-system',
     title: {
@@ -39,10 +39,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'An in-depth guide exploring the historical origins of Khmer numerals (០-៩), biquinary counting structures, official National Bank of Cambodia formatting rules, and invoice word spelling with worked examples.',
       km: 'ស្វែងយល់លម្អិតអំពីប្រភពដើមនៃលេខខ្មែរ រចនាសម្ព័ន្ធរាប់លេខ ក្បួនសរសេរជាពាក្យលើវិក្កយបត្រ និងការកំណត់ទម្រង់ប្រាក់រៀលតាមស្ដង់ដារធនាគារជាតិនៃកម្ពុជា។',
     },
-    readTime: '9 min read',
-    publishedAt: '2026-09-01',
+    publishedAt: '2026-09-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Editorial',
+    author: 'Menglong Sambo',
     category: 'khmer',
     tags: ['Khmer Numerals', 'Cambodian Riel', 'Currency', 'Invoice Writing', 'Cambodia'],
     relatedToolSlugs: ['khmer-number-converter', 'khmer-text-utilities'],
@@ -114,10 +113,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'Explore the computational logic behind the Cambodian Buddhist Era calendar, the 543 vs 544-year Gregorian offset, Chhankitek lunar-solar intercalation, the 12 Khmer animal zodiacs, and national holidays.',
       km: 'ស្វែងយល់ពីរបៀបគណនាឆ្នាំពុទ្ធសករាជ ការគណនាគម្លាត ៥៤៣ ឬ ៥៤៤ ឆ្នាំជាមួយគ្រិស្តសករាជ ឆ្នាំសត្វទាំង ១២ និងកាលបរិច្ឆេទបុណ្យប្រពៃណីជាតិសំខាន់ៗ។',
     },
-    readTime: '9 min read',
-    publishedAt: '2026-09-05',
+    publishedAt: '2026-09-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Editorial',
+    author: 'Menglong Sambo',
     category: 'khmer',
     tags: ['Buddhist Era', 'Calendar', 'B.E.', 'Khmer New Year', 'Astronomy', 'Cambodia'],
     relatedToolSlugs: ['khmer-date-converter', 'date-calculator'],
@@ -173,7 +171,7 @@ export const GUIDES: GuideArticle[] = [
           km: '៥. គន្លឹះជាក់ស្តែងសម្រាប់អ្នកសរសេរកម្មវិធី និងឯកសារច្បាប់',
         },
         content: {
-          en: 'If you are building Cambodian HR, school management, or government compliance software, never assume a constant `+543` formula works year-round. Always check whether a date falls before or after Visak Bochea, because Visak Bochea shifts each year on the Gregorian calendar (falling anywhere between late April and late May).\n\nFor example, in 2025 Visak Bochea fell on May 11, whereas in 2026 it falls on May 30. That 19-day shift means May 15, 2025 was already `ព.ស. ២៥៦៩`, while May 15, 2026 is still `ព.ស. ២៥៦៩` (before May 30)! Using a proper lookup table of Visak Bochea dates or KhmerTools\' Khmer Date Converter guarantees official correspondence, graduation certificates, and court filings never print an off-by-one Buddhist Era year.',
+          en: 'If you are building Cambodian HR, school management, or government compliance software, never assume a constant `+543` formula works year-round. Always check whether a date falls before or after Visak Bochea, because Visak Bochea moves each year on the Gregorian calendar (falling anywhere between late April and late May).\n\nFor example, Visak Bochea fell on May 11 in 2025 and on May 1 in 2026. In 2026 that means April 30 is still `ព.ស. ២៥៦៩` (2026 + 543), while May 2 is already `ព.ស. ២៥៧០` (2026 + 544). Checking the Visak Bochea date for the year in question, or using KhmerTools\' Khmer Date Converter, helps official correspondence, graduation certificates, and court filings print the correct Buddhist Era year.',
           km: 'សម្រាប់អ្នកអភិវឌ្ឍន៍កម្មវិធីរដ្ឋបាល ឬសាលារៀន ត្រូវពិនិត្យកាលបរិច្ឆេទវិសាខបូជានៃឆ្នាំនីមួយៗ ព្រោះវាប្រែប្រួលរវាងចុងខែមេសា និងចុងខែឧសភា ដើម្បីធានាថាការគណនាឆ្នាំពុទ្ធសករាជលើសញ្ញាបត្រ ឬលិខិតផ្លូវការមិនខុសមួយឆ្នាំ។',
         },
       },
@@ -189,10 +187,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'Learn how modern browser sandboxes, JavaScript engines, and Web Crypto APIs enable private 100% client-side developer utilities that eliminate server data leaks for API keys, JWTs, and JSON payloads.',
       km: 'ស្វែងយល់ពីរបៀបដែលបច្ចេកវិទ្យាទំនើបជួយការពារទិន្នន័យសម្ងាត់របស់អ្នក ដូចជា API Key, JSON payload, និង Token ដោយមិនចាំបាច់ផ្ញើទៅកាន់ម៉ាស៊ីនមេខាងក្រៅ។',
     },
-    readTime: '9 min read',
-    publishedAt: '2026-09-08',
+    publishedAt: '2026-09-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Technical Architecture',
+    author: 'Menglong Sambo',
     category: 'developer',
     tags: ['Security', 'Privacy', 'Client-Side', 'Developer Tools', 'Web Security'],
     relatedToolSlugs: ['json-formatter', 'jwt-decoder', 'uuid-generator', 'password-generator'],
@@ -264,10 +261,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'A thorough exploration of IETF RFC 8259 JSON specifications, valid data types, common syntax traps (trailing commas, single quotes, BOMs), pretty-printing vs minification, and debugging patterns.',
       km: 'ស្វែងយល់អំពីស្ដង់ដារ RFC 8259 ក្បួនវេយ្យាករណ៍ JSON កំហុសញឹកញាប់ដែលតែងតែកើតឡើង និងវិធីសាស្ត្រដោះស្រាយកូដឱ្យមានរបៀបរៀបរយ។',
     },
-    readTime: '9 min read',
-    publishedAt: '2026-09-10',
+    publishedAt: '2026-09-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Engineering',
+    author: 'Menglong Sambo',
     category: 'developer',
     tags: ['JSON', 'Web Development', 'RFC 8259', 'APIs', 'Data Formats'],
     relatedToolSlugs: ['json-formatter', 'base64-encoder-decoder', 'url-encoder-decoder'],
@@ -339,10 +335,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'Master the mathematical foundations behind reducing balance amortization, flat interest rates, worked repayment schedule examples, Cambodian banking regulations, and early-prepayment savings.',
       km: 'ស្វែងយល់លម្អិតអំពីរូបមន្តគណនាកម្ចី ការប្រាក់ថយចុះ ការប្រាក់ថេរ និងច្បាប់កំណត់របស់ធនាគារជាតិនៃកម្ពុជា។',
     },
-    readTime: '10 min read',
-    publishedAt: '2026-09-15',
+    publishedAt: '2026-10-13',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Financial Engineering',
+    author: 'Menglong Sambo',
     category: 'general',
     tags: ['Loan Calculator', 'Amortization', 'Banking', 'Interest Rates', 'Finance', 'Cambodia'],
     relatedToolSlugs: ['loan-calculator', 'percentage-calculator'],
@@ -414,10 +409,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'Learn how modern displays render light through sRGB gamuts, convert 24-bit hexadecimal values, work with HSL and perceptual OKLCH color spaces, and enforce WCAG 2.2 contrast ratios.',
       km: 'ស្វែងយល់អំពីទ្រឹស្ដីពណ៌ឌីជីថល កូដ HEX 24-bit ប្រព័ន្ធ HSL និងស្តង់ដារភាពងាយស្រួលមើល WCAG សម្រាប់គេហទំព័រ។',
     },
-    readTime: '9 min read',
-    publishedAt: '2026-09-18',
+    publishedAt: '2026-10-13',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Web Architecture',
+    author: 'Menglong Sambo',
     category: 'developer',
     tags: ['Color Theory', 'HEX', 'RGB', 'HSL', 'OKLCH', 'CSS', 'Web Development'],
     relatedToolSlugs: ['color-converter', 'json-formatter'],
@@ -489,10 +483,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'Understand the 2D matrix geometry of QR barcodes, Reed-Solomon error correction levels (L/M/Q/H), bit-packing encoding modes, quiet-zone printing rules, and EMVCo/KHQR payment architecture.',
       km: 'ស្វែងយល់អំពីរចនាសម្ព័ន្ធ QR Code ក្បួនកែសម្រួលទិន្នន័យពេលខូចខាត (Error Correction) និងស្ដង់ដារទូទាត់ប្រាក់ជាតិ KHQR របស់ធនាគារជាតិនៃកម្ពុជា។',
     },
-    readTime: '10 min read',
-    publishedAt: '2026-09-22',
+    publishedAt: '2026-10-13',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Technical Architecture',
+    author: 'Menglong Sambo',
     category: 'developer',
     tags: ['QR Code', 'Reed-Solomon', 'KHQR', 'EMVCo', 'Digital Payments', 'Cambodia', 'Data Encoding'],
     relatedToolSlugs: ['qr-code-generator', 'url-encoder-decoder', 'base64-encoder-decoder'],
@@ -564,10 +557,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'An in-depth engineering breakdown of the National Bank of Cambodia KHQR format, EMVCo TLV payload structures, worked payload decoding, CRC-16/CCITT-FALSE checksums, and merchant integration.',
       km: 'ស្វែងយល់លម្អិតអំពីរចនាសម្ព័ន្ធបច្ចេកទេស KHQR របស់ធនាគារជាតិនៃកម្ពុជា រចនាសម្ព័ន្ធ EMVCo TLV ក្បួនគណនា CRC-16 និងការអនុវត្តល្អបំផុតសម្រាប់អាជីវកម្ម។',
     },
-    readTime: '10 min read',
-    publishedAt: '2026-10-15',
+    publishedAt: '2026-11-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Editorial',
+    author: 'Menglong Sambo',
     category: 'khmer',
     tags: ['KHQR', 'Bakong', 'NBC', 'Fintech', 'EMVCo', 'QR Code', 'Cambodia'],
     relatedToolSlugs: ['qr-code-generator', 'khmer-number-converter'],
@@ -639,10 +631,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'A comprehensive engineering guide on Web Content Accessibility Guidelines (WCAG 2.1/2.2), relative luminance math, AA vs AAA contrast ratios with real color examples, and dark/light UI palette design.',
       km: 'ស្វែងយល់ស៊ីជម្រៅអំពីស្តង់ដារភាពងាយស្រួល WCAG 2.1 ក្បួនគណនាកម្រិតកុងត្រាសពន្លឺរវាងអក្សរ និងផ្ទៃខាងក្រោយ និងការរចនាពណ៌ប្រកបដោយបរិយាបន្ន។',
     },
-    readTime: '9 min read',
-    publishedAt: '2026-10-18',
+    publishedAt: '2026-11-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Editorial',
+    author: 'Menglong Sambo',
     category: 'developer',
     tags: ['WCAG', 'Accessibility', 'Color Contrast', 'UX Design', 'CSS', 'Frontend'],
     relatedToolSlugs: ['color-converter'],
@@ -714,10 +705,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'A detailed reference guide on Cambodian General Department of Taxation (GDT) progressive salary tax brackets, dependent relief deductions, a full worked KHR tax calculation, and GDT exchange rate rules.',
       km: 'ស្វែងយល់លម្អិតអំពីកាំពន្ធលើប្រាក់បៀវត្សតាមអត្រាកើនតាមថ្នាក់ នៃអគ្គនាយកដ្ឋានពន្ធដារ (GDT) ប្រាក់បន្ទុកគ្រួសារ និងឧទាហរណ៍គណនាជាក់ស្តែង។',
     },
-    readTime: '10 min read',
-    publishedAt: '2026-10-22',
+    publishedAt: '2026-11-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Editorial',
+    author: 'Menglong Sambo',
     category: 'khmer',
     tags: ['Cambodia Tax', 'GDT', 'Salary Tax', 'Tax Brackets', 'Finance', 'Loan Calculator'],
     relatedToolSlugs: ['loan-calculator', 'percentage-calculator'],
@@ -789,10 +779,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'A deep architectural dive into binary-to-text encoding algorithms, RFC 4648 Base64 bit-shifting and Base64URL, RFC 3986 URI percent-encoding for UTF-8 and Khmer script, and security pitfalls.',
       km: 'ស្វែងយល់លម្អិតអំពីក្បួនបម្លែងទិន្នន័យពី Binary ទៅជា Text ស្តង់ដារ Base64 តាម RFC 4648 ការបម្លែង URL Percent-Encoding តាម RFC 3986 និងការប្រើប្រាស់ក្នុង Web API។',
     },
-    readTime: '9 min read',
-    publishedAt: '2026-10-25',
+    publishedAt: '2026-11-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Editorial',
+    author: 'Menglong Sambo',
     category: 'developer',
     tags: ['Base64', 'URL Encoding', 'Hexadecimal', 'Web Development', 'RFC 4648', 'APIs'],
     relatedToolSlugs: ['base64-encoder-decoder', 'url-encoder-decoder'],
@@ -864,10 +853,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'A technical exploration of the Khmer Unicode block (U+1780 to U+17FF), legacy Limon vs Unicode migration, OpenType HarfBuzz shaping engines, consonant stacking (ជើង), and zero-width space segmentation.',
       km: 'ស្វែងយល់លម្អិតអំពីប្លុកយូនីកូដខ្មែរ (U+1780 ដល់ U+17FF) ដំណើរការតម្រៀបជើងអក្សររបស់ HarfBuzz OpenType និងការប្រើប្រាស់ Zero-Width Space លើគេហទំព័រ។',
     },
-    readTime: '10 min read',
-    publishedAt: '2026-10-28',
+    publishedAt: '2026-11-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Editorial',
+    author: 'Menglong Sambo',
     category: 'khmer',
     tags: ['Khmer Unicode', 'Typography', 'OpenType', 'HarfBuzz', 'Fonts', 'CSS'],
     relatedToolSlugs: ['khmer-text-utilities', 'khmer-unicode-sorter', 'khmer-number-converter'],
@@ -928,10 +916,9 @@ export const GUIDES: GuideArticle[] = [
       en: 'An engineering overview of SHA-256, MD5 collision vulnerabilities, password hashing (Argon2/bcrypt), RFC 4122/9562 UUID v4 bit anatomy, collision probability math, and CSPRNG browser APIs.',
       km: 'ស្វែងយល់លម្អិតអំពីក្បួន Hash ដូចជា SHA-256 និង MD5 ភាពធន់នឹងការជាន់គ្នា (Collisions) ស្តង់ដារ UUID v4 តាម RFC 4122 និងការបង្កើតលេខចៃដន្យប្រកបដោយសុវត្ថិភាព។',
     },
-    readTime: '9 min read',
-    publishedAt: '2026-11-01',
+    publishedAt: '2026-11-21',
     updatedAt: '2026-12-01',
-    author: 'Menglong Sambo • KhmerTools Editorial',
+    author: 'Menglong Sambo',
     category: 'developer',
     tags: ['Cryptography', 'UUID', 'SHA-256', 'Hashing', 'Security', 'RFC 4122'],
     relatedToolSlugs: ['uuid-generator', 'password-generator', 'json-formatter'],
@@ -983,6 +970,40 @@ export const GUIDES: GuideArticle[] = [
     ],
   },
 ];
+
+// Reading-speed constants used to estimate reading time from the guide's own
+// content instead of a hardcoded value. English is measured in words; Khmer is
+// measured in Khmer-script code points because Khmer is written without spaces
+// between words, so whitespace word-splitting would undercount it badly.
+const EN_WORDS_PER_MINUTE = 200;
+const KM_CHARS_PER_MINUTE = 500;
+
+/**
+ * Estimates reading time from the guide's actual bilingual content. Both the
+ * English and the Khmer versions are rendered on the page, so their minutes are
+ * added together. The result replaces the previous hardcoded `readTime` values.
+ */
+function estimateReadTime(guide: Omit<GuideArticle, 'readTime'>): string {
+  const enText = [
+    guide.summary.en,
+    ...guide.sections.map((section) => `${section.title.en} ${section.content.en}`),
+  ].join(' ');
+  const kmText = [
+    guide.summary.km,
+    ...guide.sections.map((section) => `${section.title.km} ${section.content.km}`),
+  ].join(' ');
+
+  const enWords = (enText.match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) ?? []).length;
+  const kmChars = (kmText.match(/[\u1780-\u17FF]/g) ?? []).length;
+
+  const minutes = enWords / EN_WORDS_PER_MINUTE + kmChars / KM_CHARS_PER_MINUTE;
+  return `${Math.max(1, Math.round(minutes))} min read`;
+}
+
+export const GUIDES: GuideArticle[] = GUIDE_SOURCE.map((guide) => ({
+  ...guide,
+  readTime: estimateReadTime(guide),
+}));
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
   return GUIDES.find((guide) => guide.slug === slug);

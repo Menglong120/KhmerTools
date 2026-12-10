@@ -59,7 +59,7 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  href="/#popular"
+                  href="/#tools"
                   className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
                   {t.popularTools}
@@ -68,10 +68,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Quick Tools Col */}
+          {/* Khmer Tools Col */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
-              {t.featuredTools}
+              {locale === 'km' ? 'ឧបករណ៍ខ្មែរ' : 'Khmer Tools'}
             </h4>
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
               <li>
@@ -84,26 +84,26 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/tools/age-calculator"
+                  href="/tools/khmer-date-converter"
                   className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
-                  {locale === 'km' ? 'ម៉ាស៊ីនគិតអាយុ' : 'Age Calculator'}
+                  {locale === 'km' ? 'កាលបរិច្ឆេទពុទ្ធសករាជ' : 'Buddhist Era Dates'}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/tools/loan-calculator"
+                  href="/tools/khmer-text-utilities"
                   className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
-                  {locale === 'km' ? 'ម៉ាស៊ីនគិតកម្ចី' : 'Loan Calculator'}
+                  {locale === 'km' ? 'ឧបករណ៍អក្សរខ្មែរ (ZWSP)' : 'Khmer Text Utilities'}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/tools/json-formatter"
+                  href="/tools/khmer-unicode-sorter"
                   className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
-                  {locale === 'km' ? 'ឧបករណ៍ JSON' : 'JSON Formatter'}
+                  {locale === 'km' ? 'តម្រៀបអក្សរខ្មែរ' : 'Khmer Unicode Sorter'}
                 </Link>
               </li>
             </ul>

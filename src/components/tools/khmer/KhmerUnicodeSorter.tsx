@@ -49,7 +49,7 @@ export function KhmerUnicodeSorter() {
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-emerald-500" />
             <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              {locale === 'km' ? 'អត្ថបទដែលបានជួសជុល និងតម្រៀបរួច (Unicode Standard)' : 'Normalized & Corrected Unicode Output'}
+              {locale === 'km' ? 'អត្ថបទដែលបានសម្អាតរួច' : 'Cleaned Output'}
             </span>
           </div>
 
@@ -69,8 +69,8 @@ export function KhmerUnicodeSorter() {
         <div className="mt-3 flex items-center justify-between text-xs text-slate-400">
           <span>
             {isChanged
-              ? (locale === 'km' ? '✨ បានរកឃើញ និងកែតម្រូវលំដាប់តួអក្សរខុស' : '✨ Fixed and reordered invalid Unicode character sequences')
-              : (locale === 'km' ? '✓ អត្ថបទមានទម្រង់យូនីកូដត្រឹមត្រូវស្រាប់' : '✓ Text is already compliant with Unicode standard')}
+              ? (locale === 'km' ? '✨ បានសម្អាតចន្លោះ និងលំដាប់តួអក្សរ' : '✨ Cleaned spacing and character order')
+              : (locale === 'km' ? '✓ មិនចាំបាច់កែអ្វីទេ' : '✓ No changes needed')}
           </span>
           <span className="font-mono">Unicode NFC</span>
         </div>
