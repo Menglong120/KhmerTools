@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Kantumruy Pro', var(--font-kantumruy), var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: 'Kantumruy Pro', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -17,7 +17,7 @@
 }
 
 html, body, button, input, select, textarea {
-  font-family: 'Kantumruy Pro', var(--font-kantumruy), var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Kantumruy Pro', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

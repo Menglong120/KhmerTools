@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Kantumruy_Pro, Inter } from 'next/font/google';
 import './globals.css';
 import Script from 'next/script';
 import { AppProvider } from '@/context/AppContext';
@@ -7,19 +6,6 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SearchModal } from '@/components/common/SearchModal';
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, ADSENSE_CLIENT_ID } from '@/lib/site-config';
-
-const kantumruy = Kantumruy_Pro({
-  variable: '--font-kantumruy',
-  subsets: ['khmer', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  display: 'swap',
-});
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-Y3XZNNNZX9';
 
@@ -94,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="km"
-      className={`${kantumruy.variable} ${inter.variable} antialiased`}
+      className="antialiased"
       suppressHydrationWarning
     >
       <head>
@@ -104,7 +90,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
         {adClientId && (
